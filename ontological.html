@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philosophy of religion: The ontological argument</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #94a3b8;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-primary: #0369a1;
+            --accent-header: #075985;
+            --hover-bg: #f1f5f9;
+            --line-color: #0369a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: auto;
+        }
+
+        header {
+            padding: 1.5rem 1rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #cbd5e1;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .nav-container {
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #ffffff;
+            color: var(--accent-header);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--accent-primary);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-header);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .root-node {
+            background-color: var(--accent-header);
+            color: #ffffff;
+            padding: 1.2rem 3rem;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(3, 105, 161, 0.2);
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .branches-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            width: 100%;
+            max-width: 1600px;
+            position: relative;
+        }
+
+        .branches-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            width: 3px;
+            height: 40px;
+            background-color: var(--line-color);
+            transform: translateX(-50%);
+        }
+
+        .branch-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .branch-group-header {
+            background-color: #e0f2fe;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-header);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .node-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 5px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .node-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px -3px rgba(3, 105, 161, 0.15);
+        }
+
+        .node-header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .node-header h3 {
+            font-size: 1.1rem;
+            color: var(--accent-header);
+            font-weight: 700;
+        }
+
+        .sub-nodes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .sub-node {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 3px solid var(--accent-primary);
+            padding: 0.75rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .sub-node:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .sub-node h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .sub-node h4::after {
+            content: '+';
+            color: var(--accent-primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .sub-node.active h4::after {
+            content: '-';
+        }
+
+        .sub-content {
+            display: none;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 0.5rem;
+        }
+
+        .sub-node.active .sub-content {
+            display: block;
+        }
+
+        ul {
+            margin-left: 1.2rem;
+            margin-top: 0.3rem;
+            list-style-type: disc;
+        }
+
+        ul li {
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .branches-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .branches-wrapper::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                position: static;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">🏠 Home</a>
+            <a href="philosophy.html" class="nav-btn">← Paper 1</a>
+        </div>
+        <h1>Philosophy of religion: The ontological argument</h1>
+    </header>
+
+    <div class="container">
+        <div class="mindmap">
+            <div class="root-node">The ontological argument</div>
+
+            <div class="branches-wrapper">
+
+                <!-- LEFT COLUMN: Knowledge and understanding -->
+                <div class="branch-column">
+                    <div class="branch-group-header">Knowledge & understanding</div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Key terms and nature of the argument</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Ontology and the aim of the argument <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Ontology:</strong> Ontology is the branch of philosophy that explores the nature of existence and what it means for something to be real.</li>
+                                        <li><strong>Core claim:</strong> The ontological argument claims that by thinking carefully about the definition of God and its logical implications, we can work out through reason alone that God must exist.</li>
+                                        <li><strong>Known formulations:</strong> Although the argument appears in different forms across the history of philosophy (including Anselm, Descartes and twentieth-century modal thinkers), the classical formulation is from Anselm.</li>
+                                        <li><strong>All-or-nothing demonstration:</strong> The logical demonstration in the argument either totally succeeds or totally fails because it is a deductive argument rather than a cumulative case built from evidence.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>A priori vs a posteriori arguments <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>A priori reasoning:</strong> Arguments based on reason are valid a priori, meaning they are known prior to and without needing to refer to observations from sense experience.</li>
+                                        <li><strong>Deductive validity:</strong> A priori arguments are logically true in the same way that the syllogism "all men are mortal; Socrates is a man; therefore Socrates is mortal" is logically valid. If the premises are true, the conclusion follows with certainty.</li>
+                                        <li><strong>True by definition:</strong> A priori truths hold by definition, just as "2 + 2 = 4" is true because another way of defining 2 + 2 is to call it 4. If it can be shown that God exists by definition, then an a priori argument succeeds.</li>
+                                        <li><strong>Contrast with a posteriori arguments:</strong> Arguments based on observation (such as the teleological and cosmological arguments) rely on sense experience and inductive reasoning, so they can only lead to strong probability because new evidence or a better explanation could be found.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Analytic and synthetic propositions <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Analytic propositions:</strong> An analytic proposition is true by definition and needs no sense experience or external evidence to support it, because the predicate is already contained within the subject (for example, "bachelors are unmarried men").</li>
+                                        <li><strong>Synthetic propositions:</strong> A synthetic proposition needs evidence and observation from the world to verify whether it is true or false (for example, "there is a red car outside my house").</li>
+                                        <li><strong>Philosophical significance:</strong> Defenders of the ontological argument treat "God exists" as an analytic proposition that follows directly from analysing the concept of God, whereas critics argue that all existential claims are synthetic.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Anselm's ontological argument</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Context, purpose and the "fool" <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Historical context:</strong> Anselm lived in the 11th century and was a Benedictine monk who became Archbishop of Canterbury. He set out his ontological argument in his work Proslogion.</li>
+                                        <li><strong>Faith seeking understanding:</strong> Anselm wrote his argument as an exercise in "faith seeking understanding" (fides quaerens intellectum), a meditative prayer reflecting on what he already believed, rather than an attempt to convert unbelievers.</li>
+                                        <li><strong>Reference to the fool:</strong> Anselm addresses the "fool" from Psalm 53:1 (also found in Psalm 14:1), which states: "The fool says in his heart, 'There is no God.'" Anselm aims to show that even the fool understands what the word God means, and that denying God's existence creates a contradiction.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>First form (Proslogion 2): understanding and reality <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Step 1 (Definition of God):</strong> God is defined as "that than which nothing greater can be conceived" (or "that than which nothing greater can be thought").</li>
+                                        <li><strong>Step 2 (Existence in the understanding):</strong> Even an atheist (the fool) understands this definition when he hears it, so this being exists in his understanding (in his mind).</li>
+                                        <li><strong>Step 3 (Greater to exist in reality):</strong> If that being exists in the understanding (the mind) only, then we can conceive of a greater being who exists both in the mind and in reality, because it is greater to exist in both than in the mind alone.</li>
+                                        <li><strong>Step 4 (Self-contradiction):</strong> If the greatest conceivable being existed only in the mind, it would not be that than which nothing greater can be conceived, which is a contradiction.</li>
+                                        <li><strong>Conclusion:</strong> Therefore, by definition, God must exist in both the understanding and reality. It is self-contradictory to conceive of something than which nothing greater can be thought while denying that it really exists.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Second form (Proslogion 3): necessary existence <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Purpose of the second form:</strong> Developed to show not merely that God exists, but that it is impossible even to conceive of God as not existing.</li>
+                                        <li><strong>Necessary vs contingent existence:</strong> A contingent being is one that can exist or not exist and depends on something else for its existence, whereas a necessary being is one that cannot not exist.</li>
+                                        <li><strong>Logical steps:</strong> Taking God as that than which nothing greater can be conceived (X), it is greater to be a necessary being than a contingent being, because any lesser form of existence where it was possible not to be would fall short of God's greatness.</li>
+                                        <li><strong>Conclusion:</strong> If God only existed contingently, it would be possible to conceive of another being that is greater by existing necessarily. Since God is X, that being must be God, so God must be a necessary being and exist in reality.</li>
+                                        <li><strong>Logical necessity:</strong> The necessity established here is logical necessity (derived from reason and definition) rather than factual necessity (the kind of necessity arrived at in the cosmological argument).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Descartes and later modal versions</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Descartes' ontological argument (Meditations) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Historical context:</strong> René Descartes was a 17th-century French mathematician and rationalist philosopher who presented his ontological argument in Meditation V of his Meditations on First Philosophy.</li>
+                                        <li><strong>Innate ideas:</strong> Descartes argued that human beings are born with certain clear and distinct ideas already imprinted in their minds by God, including the idea of God.</li>
+                                        <li><strong>Supremely perfect being:</strong> From this innate idea, we know God to possess all perfections as divine attributes, making God the supremely perfect being.</li>
+                                        <li><strong>Existence as a perfection:</strong> Descartes reasoned that existence is a perfection (it is more perfect to exist than not to exist), so God must exist because a supremely perfect being cannot lack any perfection.</li>
+                                        <li><strong>Geometric analogies:</strong> Existence cannot be separated from the essence of God, just as having three internal angles adding up to 180 degrees cannot be separated from the essence of a triangle, or a mountain cannot be separated from a valley.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Modal logic versions (Malcolm and Plantinga) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Norman Malcolm:</strong> Building on Anselm's Proslogion 3, Malcolm argued that while ordinary existence is not a perfection, necessary existence is a perfection. Therefore, God's existence is either logically impossible or logically necessary.</li>
+                                        <li><strong>Alvin Plantinga:</strong> In God, Freedom and Evil (1978), Plantinga used modern modal logic and possible worlds semantics, distinguishing maximal excellence (having omniscience, omnipotence and moral perfection in a given world) from maximal greatness (having maximal excellence in every possible world).</li>
+                                        <li><strong>Modal conclusion:</strong> Plantinga argued that if it is even logically possible that a maximally great being exists (meaning it exists in at least one possible world), then by definition it must exist in every possible world, including the actual world.</li>
+                                        <li><strong>Specification link:</strong> Plantinga and Peter van Inwagen are included in the OCR specification's suggested scholarly views for arguments based on reason.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Analysis and evaluation -->
+                <div class="branch-column">
+                    <div class="branch-group-header">Analysis & evaluation</div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Early criticisms: Gaunilo and Aquinas</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Gaunilo's criticism and Anselm's reply <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Gaunilo's lost island:</strong> Gaunilo of Marmoutiers, an 11th-century Benedictine monk and contemporary of Anselm, wrote In Behalf of the Fool, asking readers to imagine a lost island that is more excellent than all other islands.</li>
+                                        <li><strong>Reductio ad absurdum:</strong> Gaunilo constructed a reductio ad absurdum argument (disproving an argument by showing that its logic leads to an absurd conclusion). By Anselm's logic, this most excellent island would be greater if it existed in reality than in the mind alone, so it would have to exist.</li>
+                                        <li><strong>Defining things into existence:</strong> Because no such perfect island exists in reality, Gaunilo argued that Anselm's reasoning is flawed and that adding superlative qualities to a concept cannot define an object into existence.</li>
+                                        <li><strong>Anselm's reply (Proslogion 3):</strong> Anselm responded that islands are contingent things with subjective qualities (what makes one island greater than another is a matter of taste) and do not possess necessary existence, whereas God is a necessary being whose non-existence cannot even be conceived.</li>
+                                        <li><strong>Critical assessment:</strong> Gaunilo's parody exposes the danger of moving from a concept in the mind to real existence and suggests Anselm's first form is structurally too broad, though defenders maintain that Proslogion 3 restricts the logic strictly to a necessary being.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Aquinas' criticism <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Not self-evident to human minds:</strong> Thomas Aquinas (13th century) argued that God cannot be demonstrated through an a priori argument because it is not self-evident to finite human minds that God is "that than which nothing greater can be thought", since humans cannot comprehend God's essence.</li>
+                                        <li><strong>Differing concepts of God:</strong> People hold widely differing ideas about what God is, so not everyone shares Anselm's starting definition.</li>
+                                        <li><strong>Conceivability of non-existence:</strong> A non-existent God cannot be a contradiction in terms for human thought because people are genuinely able to imagine a world with no God.</li>
+                                        <li><strong>Concept vs reality:</strong> Aquinas concluded that Anselm's argument shows only that many people hold a concept of God in their minds, not that an existent reality matches that concept outside the mind, which is why Aquinas favoured a posteriori proofs (his Five Ways).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Modern criticisms: Kant and Russell</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Kant's criticism (Critique of Pure Reason) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Target of the criticism:</strong> Immanuel Kant, an 18th-century German Enlightenment philosopher, directed his criticism of the ontological argument primarily against Descartes' version.</li>
+                                        <li><strong>Rejecting subject and predicate together:</strong> Kant argued that while it is self-contradictory to posit a triangle and yet reject its three angles, there is no contradiction in rejecting the triangle together with its three angles. Similarly, if God exists, God must be necessary, but only if God exists; rejecting God altogether removes both subject and predicates without contradiction.</li>
+                                        <li><strong>Limits of definitions:</strong> Definitions can only clarify what God would be like if God existed; they cannot establish that God actually exists in reality.</li>
+                                        <li><strong>Existence is not a real predicate:</strong> Kant argued that existence is not a real predicate (a descriptor or characteristic that adds content to a concept). Saying "X exists" gives no new information about X, just as 100 real thalers contain no more coins in their concept than 100 possible thalers; "to exist" merely means that an object is instantiated in reality.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Russell's criticism <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Present King of France example:</strong> Bertrand Russell, a 20th-century British analytic philosopher, criticised the logic of the ontological argument using the sentence "the present King of France is bald".</li>
+                                        <li><strong>Meaning and truth value:</strong> Statements about the present King of France fail to refer to any actual person because France has no king today, so attributing qualities to a subject does not make that subject exist.</li>
+                                        <li><strong>Application to God's attributes:</strong> Likewise, statements about God's attributes (such as omnipotence or perfection) only apply to an actual God if an actual God exists; describing divine attributes does nothing by itself to answer the existential question of whether God exists.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Key debates</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>A priori vs a posteriori persuasiveness <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Strength of a priori certainty:</strong> A priori arguments rely on deductive logic rather than sense experience, meaning that if the premises are true and the logic is valid, the conclusion is guaranteed with certainty rather than mere probability, and it remains immune to scientific discoveries or empirical disputes about evil.</li>
+                                        <li><strong>Strength of a posteriori evidence:</strong> A posteriori arguments (such as Paley's design argument or Aquinas' cosmological ways) rely on observation and experience, which many people find far more persuasive in practice because they can see evidence of order and causation in the world for themselves, even though the conclusions remain probable rather than certain.</li>
+                                        <li><strong>All-or-nothing vulnerability:</strong> Because an a priori deduction either totally succeeds or totally fails, a single contested premise (such as whether existence is a perfection) destroys the entire proof, whereas empirical arguments can still carry cumulative weight even if individual points are challenged.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Can existence be treated as a predicate? <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Why Kant's objection succeeds against classical forms:</strong> Kant showed that grammatical predicates are not always real property-ascribing predicates. Treating existence as a defining perfection in Anselm's Proslogion 2 or Descartes' Meditations confuses describing what a concept contains with asserting that the concept is instantiated in reality.</li>
+                                        <li><strong>How Proslogion 3 and modal thinkers respond:</strong> Philosophers such as Norman Malcolm and Alvin Plantinga accept Kant's criticism of ordinary existence as a predicate, but argue that necessary existence (existing across all possible worlds rather than depending on external causes) is a genuine, meaningful property that distinguishes a maximally great being from contingent beings.</li>
+                                        <li><strong>Remaining tension:</strong> Critics reply that even necessary existence remains a conditional property (if God exists, God exists necessarily) and still cannot bridge the gap from logical possibility to actual existence without assuming what needs to be proved.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Are there logical fallacies that cannot be overcome? <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Leap from concept to reality and parody vulnerability:</strong> Critics argue that moving from a definition in the mind to existence in the external world commits an illicit jump across logical categories, as exposed by Gaunilo's lost island reductio ad absurdum and similar parodies (such as defining a maximally evil or impossible being).</li>
+                                        <li><strong>Anselm's Proslogion 3 and modal defences:</strong> Defenders counter that Anselm's second form in Proslogion 3 answers Gaunilo specifically by restricting the argument to necessary existence, which cannot apply to contingent objects like islands, while Plantinga's modal version shifts the burden onto critics to show that maximal greatness is logically impossible.</li>
+                                        <li><strong>Begging the question (circularity):</strong> Even in modal forms, critics object that building necessary existence into the definition of God or assuming that a maximally great being is possible smuggles the conclusion into the starting premise, leaving an unresolved logical deadlock.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Does the ontological argument justify belief? <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Value for believers and classical theism:</strong> The argument aligns closely with classical theism's conception of God as an eternal, self-existent, maximally great being, clarifies what theists mean by God, and succeeds in Anselm's own aim of "faith seeking understanding" by showing that belief in a necessary God is intellectually coherent.</li>
+                                        <li><strong>Limitations for non-believers and religious faith:</strong> As a standalone proof, it rarely persuades sceptics who reject its assumptions about existence and necessity, relies on abstract reasoning detached from religious experience, and even if successful proves only an abstract necessary being rather than the personal, loving God of worship and revelation.</li>
+                                        <li><strong>Balanced judgement:</strong> While Plantinga's modal formulation arguably shows that belief in God is rationally permissible if maximal greatness is coherent, Kant's and Aquinas' criticisms prevent the argument from serving as a decisive, universally compelling proof of God's existence.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleNode(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
