@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Religion and Ethics: Meta-ethics</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --card-border: #94a3b8;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent-primary: #0369a1;
+            --accent-header: #075985;
+            --hover-bg: #f1f5f9;
+            --line-color: #0369a1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: auto;
+        }
+
+        header {
+            padding: 1.5rem 1rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #cbd5e1;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .nav-container {
+            position: absolute;
+            top: 1.5rem;
+            left: 2rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #ffffff;
+            color: var(--accent-header);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--hover-bg);
+            border-color: var(--accent-primary);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-header);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .root-node {
+            background-color: var(--accent-header);
+            color: #ffffff;
+            padding: 1.2rem 3rem;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(3, 105, 161, 0.2);
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .branches-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            width: 100%;
+            max-width: 1600px;
+            position: relative;
+        }
+
+        .branches-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            width: 3px;
+            height: 40px;
+            background-color: var(--line-color);
+            transform: translateX(-50%);
+        }
+
+        .branch-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .branch-group-header {
+            background-color: #e0f2fe;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-header);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .node-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-left: 5px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .node-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px -3px rgba(3, 105, 161, 0.15);
+        }
+
+        .node-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .node-header h3 {
+            font-size: 1.1rem;
+            color: var(--accent-header);
+            font-weight: 700;
+        }
+
+        .sub-nodes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .sub-node {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 3px solid var(--accent-primary);
+            padding: 0.75rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .sub-node:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .sub-node h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .sub-node h4::after {
+            content: '+';
+            color: var(--accent-primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-left: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .sub-node.active h4::after {
+            content: '-';
+        }
+
+        .sub-content {
+            display: none;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 0.5rem;
+        }
+
+        .sub-node.active .sub-content {
+            display: block;
+        }
+
+        ul {
+            margin-left: 1.2rem;
+            margin-top: 0.3rem;
+            list-style-type: disc;
+        }
+
+        ul li {
+            margin-bottom: 0.45rem;
+        }
+
+        @media (max-width: 1024px) {
+            .branches-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .branches-wrapper::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                position: static;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="ethics.html" class="nav-btn">← Paper 2</a>
+        </div>
+        <h1>Religion and Ethics: Meta-ethics</h1>
+    </header>
+
+    <div class="container">
+        <div class="mindmap">
+            <div class="root-node">Ethical language: Meta-ethics</div>
+
+            <div class="branches-wrapper">
+
+                <!-- LEFT COLUMN: Knowledge and Understanding -->
+                <div class="branch-column">
+                    <div class="branch-group-header">Knowledge & understanding</div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Foundations of meta-ethics</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Normative ethics vs meta-ethics <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Normative ethics:</strong> Devises practical frameworks for deciding which actions are right or wrong (such as act utilitarianism, Kantian deontology and virtue ethics).</li>
+                                        <li><strong>Meta-ethics:</strong> Investigates the meaning of moral terms ("good", "bad", "right", "wrong") and whether moral properties exist in reality—captured by Shakespeare's <em>Hamlet</em>: <em>"There is nothing either good or bad, but thinking makes it so."</em></li>
+                                        <li><strong>Meta-ethical core:</strong> Every normative theory rests on a meta-ethical assumption. For instance, utilitarianism presupposes that goodness is pleasure or happiness before applying tools like the hedonic calculus; if anti-realism is true and objective goodness does not exist, binding normative rules lack an objective foundation.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Metaphysical & linguistic divides <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Moral realism (metaphysical):</strong> The view that moral properties (such as goodness and badness) exist mind-independently as objective features of reality, supporting moral absolutism.</li>
+                                        <li><strong>Moral anti-realism (metaphysical):</strong> The view that moral properties do not exist in objective reality, aligning with moral relativism or subjectivism.</li>
+                                        <li><strong>Cognitivism (linguistic):</strong> Ethical language expresses beliefs about reality that are truth-apt—capable of being objectively true or false (e.g. "stealing is wrong" makes a factual claim).</li>
+                                        <li><strong>Non-cognitivism (linguistic):</strong> Ethical language expresses non-cognitive mental states such as emotions, attitudes or commands, does not attempt to describe reality and is therefore neither true nor false.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Naturalism (realist & cognitivist)</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Core claim <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Definition:</strong> Ethical naturalism holds that moral properties are identical with, or reducible to, natural properties—observable features or traits of the physical world.</li>
+                                        <li><strong>Realist & absolutist link:</strong> Because natural properties exist independently of human opinion, moral goodness is objective and absolute.</li>
+                                        <li><strong>Cognitivist semantics:</strong> Moral judgements express beliefs about natural facts that can be empirically tested; e.g. calling an act of theft "wrong" expresses the truth-apt belief that it failed to produce the relevant natural property.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Utilitarian naturalism (Bentham & Mill) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Jeremy Bentham (1748–1832):</strong> Equated goodness with pleasure, which is a natural psychological and physiological property of sentient organisms (humans and animals). Saying "that act of stealing was wrong" means the act failed to maximise net pleasure.</li>
+                                        <li><strong>"Two sovereign masters":</strong> In <em>An Introduction to the Principles of Morals and Legislation</em>, Bentham argued: <em>"Nature has placed mankind under the governance of two sovereign masters, pain and pleasure. It is for them alone to point out what we ought to do, as well as to determine what we shall do."</em></li>
+                                        <li><strong>John Stuart Mill (1806–1873):</strong> Refined Bentham's view by defining goodness as happiness, arguing in <em>Utilitarianism</em> that the only possible proof that happiness is desirable is the empirical fact that people actually desire it as their ultimate end.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Aristotelian naturalism (Aristotle, Anscombe & Foot) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Aristotle (384–322 BCE):</strong> Identified goodness with <em>eudaimonia</em> (human flourishing), the natural <em>telos</em> (purpose or function) towards which all human action aims.</li>
+                                        <li><strong>Elizabeth Anscombe (1919–2001):</strong> In <em>Modern Moral Philosophy</em> (1958), argued that the moral "ought" originally functioned like "need"—just as a machine needs oil to run properly, humans need virtues to flourish.</li>
+                                        <li><strong>Philippa Foot (1920–2010):</strong> In <em>Natural Goodness</em> (2001), compared human morality to evaluating plants: whether an oak tree has deep roots and is flourishing is an objective natural fact, and calling a human action "good" similarly describes whether it enables human flourishing.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Intuitionism (non-naturalist realism & cognitivism)</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>G. E. Moore: Naturalistic fallacy & open question argument <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>G. E. Moore (<em>Principia Ethica</em>, 1903, Ch. II):</strong> Rejected all attempts to define "good" in terms of another property—whether natural (such as pleasure or evolutionary survival) or metaphysical (such as God's commands).</li>
+                                        <li><strong>The naturalistic fallacy:</strong> Formalised Hume's is–ought gap by arguing that it is a logical fallacy to equate a non-moral property ("is pleasant" or "is commanded by God") with the moral property "is good".</li>
+                                        <li><strong>The open question argument:</strong> A question is <em>closed</em> if asking it displays ignorance of word meanings (e.g. "Is pleasure pleasure?"). If "goodness = pleasure" were true by definition, "Is pleasure good?" would be closed and uninformative; because it remains a meaningful <em>open</em> question, goodness cannot equal any natural property.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Goodness as non-natural & self-evident <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong><em>Sui generis</em> & the yellow analogy:</strong> Goodness is simple, unanalysable and unique (<em>sui generis</em>). Like the colour yellow, it cannot be defined through component parts—you can only know what yellow is by directly apprehending it.</li>
+                                        <li><strong>Non-natural realism:</strong> Although goodness is not an empirical physical property, it still exists objectively in reality, analogous to numbers (which are real without being physical objects) or Plato's Form of the Good.</li>
+                                        <li><strong>Moral intuition (cognitivist):</strong> Basic moral truths are self-evident; human minds possess a rational faculty of intuition that immediately apprehends whether moral propositions are true or false without calculation or inference.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Emotivism & non-cognitivism (anti-realist)</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>A. J. Ayer: Verification principle & emotivism <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>A. J. Ayer (<em>Language, Truth and Logic</em>, 1936, Ch. 6):</strong> Expanded Hume's fork into the verification principle: a proposition is cognitively meaningful only if it is analytic (true by definition, known <em>a priori</em>) or empirically verifiable (testable through sense experience, known <em>a posteriori</em>).</li>
+                                        <li><strong>Why moral claims fail:</strong> Ethical statements are not analytic (denying "stealing is wrong" involves no logical contradiction) and not empirically verifiable (observing a theft reveals physical actions, never an observable property of "wrongness").</li>
+                                        <li><strong>Boo/hurrah theory:</strong> Ethical terms are pseudo-concepts that add no factual content; they simply evince personal emotional approval or disapproval—saying "stealing is wrong" is equivalent to saying "stealing!" in a disgusted tone ("boo to stealing"), aligning with relativism.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Hume's theory of motivation & Stevenson <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>David Hume (1711–1776):</strong> Argued in <em>A Treatise of Human Nature</em> that <em>"Reason is, and ought only to be the slave of the passions"</em> and <em>"Reason alone can never be a motive to any action of the will."</em></li>
+                                        <li><strong>Motivation syllogism:</strong> (P1) Moral judgements motivate us to act; (P2) Beliefs and reason alone are motivationally inert without desire; (C) Moral judgements must express non-cognitive desires and feelings rather than beliefs.</li>
+                                        <li><strong>C. L. Stevenson (1908–1979):</strong> Defended emotivism in <em>Ethics and Language</em> (1944) without relying on verificationism, arguing ethical language has a dual function: expressing the speaker's attitude ("I disapprove of this") and dynamically persuading the listener to share that attitude ("do so as well").</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>R. M. Hare: Prescriptivism <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Core claim:</strong> In <em>The Language of Morals</em> (1952), R. M. Hare agreed with anti-realism and non-cognitivism, but argued ethical language primarily expresses prescriptions (imperatives or recommendations) rather than mere emotional outbursts.</li>
+                                        <li><strong>Universalizability:</strong> Drawing on Kant, Hare held that moral prescriptions are universalizable—saying "stealing is wrong" translates to the universal command "do not steal", committing the speaker to applying that rule consistently to everyone, including themselves, in relevantly similar situations.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Error theory (anti-realist & cognitivist)</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>J. L. Mackie: Inventing right and wrong <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>J. L. Mackie (<em>Ethics: Inventing Right and Wrong</em>, 1977, Part 1.3):</strong> Uniquely combines linguistic cognitivism with metaphysical anti-realism—opening with the blunt thesis: <em>"There are no objective values."</em></li>
+                                        <li><strong>Cognitivist semantics:</strong> Ordinary moral language includes an implicit claim to objectivity; people speak as if moral properties are real features of the world (e.g. a bioweapons scientist in moral perplexity wants to know whether their research is <em>"wrong in itself"</em>, not merely how they feel about it or whether they can universally prescribe it).</li>
+                                        <li><strong>Systematic error:</strong> Because objective moral properties do not exist, every moral statement expresses a truth-apt belief that is systematically false—making moral discourse a widespread, socially conditioned error.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Mackie's arguments from relativity & queerness <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Argument from relativity:</strong> Deep moral disagreements across cultures and historical eras (e.g. over monogamy, honour or capital punishment) are far better explained as adherence to different social practices and conditioning than as differing perceptions of objective moral facts.</li>
+                                        <li><strong>Metaphysical queerness:</strong> If objective values existed, they would be utterly bizarre entities unlike anything else in the universe—possessing built-in, action-guiding "not-to-be-doneness" that automatically motivates any rational agent who encounters them.</li>
+                                        <li><strong>Epistemological queerness:</strong> Knowing such non-natural properties would require an unexplained, special faculty of moral intuition distinct from all ordinary empirical or logical ways of knowing.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Analysis and Evaluation -->
+                <div class="branch-column">
+                    <div class="branch-group-header">Analysis & evaluation</div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Naturalism vs Hume's is–ought gap</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Counter: The is–ought gap & evolutionary critique <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Hume's law:</strong> Factual premises about what "is" the case cannot deductively entail evaluative conclusions about what "ought" to be done.</li>
+                                        <li><strong>Failure of utilitarian naturalism:</strong> Bentham's factual observation that human nature seeks pleasure only proves that humans desire pleasure—not that pleasure is objectively good or that we have a moral duty to maximise it.</li>
+                                        <li><strong>Evolutionary undermining of inductive defences:</strong> Even if Mill's "only proof" is read inductively (as philosopher Patricia Churchland suggests), evolutionary biology explains why humans evolved to find pleasure attractive (to promote survival and reproduction), removing any need to treat desire as evidence for objective moral goodness.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Evaluation: Virtue ethics reabsorbs ought into is <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Alasdair MacIntyre (<em>After Virtue</em>, 1981) & Michael Stocker:</strong> Modern bureaucratic society uprooted moral concepts like "ought" from communal human practices and purposes, creating an artificial fact–value divide that made morality appear groundless and fuelled anti-realism.</li>
+                                        <li><strong>Philippa Foot's reabsorption of ought into is:</strong> Values are a category of natural fact about living organisms; from the empirical fact that human infants cannot flourish without adult care, there is "no difficulty" deriving that adults ought to protect children.</li>
+                                        <li><strong>Conclusion:</strong> Aristotelian naturalism is stronger than classical utilitarian naturalism because it refuses to treat facts and values as separate realms in the first place, defending moral realism without committing an invalid leap.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Intuitionism vs moral disagreement</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Intuitionist defence (Moore & Prichard) <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Cross-cultural core agreement:</strong> Virtually all human societies uphold core moral rules prohibiting murder and theft and valuing care for the young and education, suggesting a shared intuitive apprehension of objective moral truths.</li>
+                                        <li><strong>H. A. Prichard (1871–1947):</strong> Argued in <em>Does Moral Philosophy Rest on a Mistake?</em> (1912) that apparent moral disagreements stem not from conflicting intuitions of non-natural properties, but from differing factual knowledge of the situation and varying levels of personal moral development.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Counter & evaluation: Mackie & evolutionary explanations <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Mackie's abductive inference:</strong> Unlike scientific disputes (which result from incomplete empirical evidence), moral disagreements persist even when all physical facts are agreed upon, making social conditioning and differing "forms of life" a far simpler explanation than non-natural properties.</li>
+                                        <li><strong>Evolutionary & practical necessity:</strong> Cross-cultural prohibitions on killing and stealing are explained by evolutionary psychology and the practical conditions required for any human society to survive without collapsing—not by a mysterious faculty of intuition.</li>
+                                        <li><strong>Conclusion:</strong> Combined with epistemological queerness, anti-realism accounts for both cross-cultural moral agreement and disagreement more economically than Moore's intuitionism.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Non-cognitivism vs moral disagreement & reasoning</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Counter: Emotions cannot disagree (Moore) & Hare's reply <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Moore's objection:</strong> Genuine disagreement requires contrasting truth claims about reality; if moral statements merely express emotions, "boo to stealing" and "hurrah to stealing" simply clash like rival cheers without logically contradicting each other or allowing rational moral persuasion.</li>
+                                        <li><strong>Hare's prescriptivist reply:</strong> Prescriptions are subject to logical consistency. When Hare's fanatical Nazi universally prescribes "all Jews ought to be killed" and then discovers he is Jewish himself, he faces a rational contradiction—explaining moral argument without invoking objective moral properties.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Evaluation: Mackie's error theory & virtue ethics <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Mackie's critique of Hare:</strong> Moral agents facing dilemmas (such as Mackie's bioweapons scientist) are not merely testing whether they can consistently universalise a command; they believe there is a mind-independent fact about whether the action is wrong in itself, making cognitivist error theory a more accurate account of moral language than non-cognitivism.</li>
+                                        <li><strong>Virtue ethics & motivation (Haidt & McDowell):</strong> Psychologist Jonathan Haidt's elephant-and-rider metaphor shows that while emotion (the elephant) is powerful, reason (the rider) can steer and train habits over time. Virtue ethicist John McDowell goes further, arguing that in a virtuous person, cognitive beliefs about how to live directly generate motivation—undermining Hume's strict separation of belief and desire.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-card">
+                        <div class="node-header">
+                            <h3>Areas for discussion</h3>
+                        </div>
+                        <div class="sub-nodes-container">
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Is defining "good" the central question of ethics, and do moral terms have an objective basis? <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Utilitarian naturalism (Bentham & Mill):</strong> Yes — defining "good" as pleasure or happiness gives moral terms an objective, empirically verifiable factual basis that makes moral statements true or false.</li>
+                                        <li><strong>Aristotelian naturalism (Foot, Anscombe & MacIntyre):</strong> Yes — "good" is grounded in objective facts about human flourishing and biological/social needs, dissolving the artificial separation between facts and values.</li>
+                                        <li><strong>Intuitionism (Moore):</strong> Defining "good" is the central mistake of ethics because goodness is simple and <em>sui generis</em>; nevertheless, moral terms still have an objective basis because they refer to self-evident non-natural properties.</li>
+                                        <li><strong>Emotivism (Ayer) & prescriptivism (Hare):</strong> No — moral terms lack objective truth conditions; they are factually meaningless expressions of personal emotion ("boo/hurrah") or universalizable commands reflecting the speaker's attitudes.</li>
+                                        <li><strong>Error theory (Mackie):</strong> Moral terms attempt to refer to objective, mind-independent properties, but because no such properties exist, all moral claims are systematically false.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="sub-node" onclick="toggleNode(this)">
+                                <h4>Does anti-realism lead to moral nihilism and fail to explain moral progress? <span></span></h4>
+                                <div class="sub-content">
+                                    <ul>
+                                        <li><strong>Moral nihilism objection:</strong> Philippa Foot argued that news of the Nazi concentration camps exposed the inadequacy of Ayer and Hare's subjectivism—if morality is merely an attitude, one cannot say to a Nazi "we are right and you are wrong" with any objective substance, risking moral nihilism and social breakdown.</li>
+                                        <li><strong>Anti-realist reply:</strong> Rejecting anti-realism because its consequences seem dangerous begs the question by assuming objective wrongness exists; Foot's stronger philosophical point is that separating facts from values was Hume and Ayer's foundational error, because the Holocaust's destruction of human flourishing is empirically verifiable.</li>
+                                        <li><strong>Moral progress debate:</strong> Realists argue reforms such as abolishing slavery and securing women's suffrage prove objective moral standards exist. Anti-realists reply that calling moral change "progress" begs the question, reinterpreting it as shifting emotional consensus (Ayer), increasing rational consistency in universal prescriptions (Hare on racism) or extending existing cultural principles (Mackie on Martin Luther King Jr appealing to the US Constitution).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleNode(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
