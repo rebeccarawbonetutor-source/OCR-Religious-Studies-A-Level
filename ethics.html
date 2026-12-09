@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -36,8 +36,13 @@
             background-color: var(--card-bg); border: 1px solid var(--card-border);
             border-left: 5px solid var(--accent-primary); border-radius: 8px;
             padding: 1.1rem 1.25rem; transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); color: inherit;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); color: inherit; text-decoration: none;
             display: flex; flex-direction: column; gap: 0.5rem;
+        }
+        a.topic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 12px -3px rgba(3, 105, 161, 0.15);
+            background-color: var(--hover-bg);
         }
         .topic-card h3 {
             font-size: 1.05rem; color: var(--accent-header); font-weight: 700;
@@ -55,61 +60,61 @@
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="nav-btn">&#127968; Home</a>
+            <a href="index.html" class="nav-btn">🏠 Home</a>
         </div>
         <h1>Religion and Ethics</h1>
-       </header>
+    </header>
 
     <div class="container">
         <div class="spec-grid">
 
             <div class="topic-card">
-                <h3>Natural Law <span class="arrow">&rarr;</span></h3>
+                <h3>Natural Law <span class="arrow">→</span></h3>
                 <p>Aquinas: four tiers of law, primary and secondary precepts, real and apparent goods, double effect. Challenges from proportionalism.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Situation Ethics <span class="arrow">&rarr;</span></h3>
+                <h3>Situation Ethics <span class="arrow">→</span></h3>
                 <p>Fletcher: agape as the only norm, the six propositions and four working principles. Challenges from Weber and Vardy.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Kantian Ethics <span class="arrow">&rarr;</span></h3>
+                <h3>Kantian Ethics <span class="arrow">→</span></h3>
                 <p>The categorical and hypothetical imperatives, duty, the three postulates, and universalisability. Challenges from Bentley and Gardiner.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Utilitarianism <span class="arrow">&rarr;</span></h3>
+                <h3>Utilitarianism <span class="arrow">→</span></h3>
                 <p>Bentham's hedonistic calculus, Mill's rule utilitarianism and higher pleasures, Singer's preference and act utilitarianism.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Euthanasia <span class="arrow">&rarr;</span></h3>
+                <h3>Euthanasia <span class="arrow">→</span></h3>
                 <p>Sanctity of life, quality of life, personhood; voluntary, non-voluntary and involuntary euthanasia; applied to the four normative theories.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Business Ethics <span class="arrow">&rarr;</span></h3>
+                <h3>Business Ethics <span class="arrow">→</span></h3>
                 <p>Corporate social responsibility, whistle-blowing, good and bad practice; applied to the four normative theories and to human nature theories.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Sexual Ethics <span class="arrow">&rarr;</span></h3>
+                <h3>Sexual Ethics <span class="arrow">→</span></h3>
                 <p>Attitudes to pre- and extra-marital sex and homosexuality; religious and secular views; applied to the four normative theories.</p>
             </div>
 
-            <div class="topic-card">
-                <h3>Meta-Ethics <span class="arrow">&rarr;</span></h3>
+            <a href="meta-ethics.html" class="topic-card">
+                <h3>Meta-Ethics <span class="arrow">→</span></h3>
                 <p>Cognitive and non-cognitive theories; naturalism and emotivism (Ayer, Stevenson), prescriptivism (Hare); Hume's is-ought gap.</p>
-            </div>
+            </a>
 
             <div class="topic-card">
-                <h3>Conscience <span class="arrow">&rarr;</span></h3>
+                <h3>Conscience <span class="arrow">→</span></h3>
                 <p>Aquinas: ratio, synderesis and conscientia; Freud: the super-ego and guilt. Secular vs religious understandings compared.</p>
             </div>
 
             <div class="topic-card">
-                <h3>Free Will and Determinism <span class="arrow">&rarr;</span></h3>
+                <h3>Free Will and Determinism <span class="arrow">→</span></h3>
                 <p>Hard and soft determinism, libertarianism; theological determinism and predestination; scientific and psychological determinism.</p>
             </div>
 
