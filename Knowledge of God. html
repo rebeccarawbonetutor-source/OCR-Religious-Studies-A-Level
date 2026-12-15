@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Developments in Christian Thought: Knowledge of God’s Existence</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-requested colour palette */
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --secondary: #075985;
+      --tertiary: #0369a1;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #0369a1;
+
+      /* User-requested primary font */
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --accent-rule: 2px solid var(--primary);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .nav-btn:active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .sub-node-trigger:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .mindmap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-node {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary-hover);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-xl);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .utility-btn:active {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .tree-stem {
+      width: 2px;
+      height: var(--space-lg);
+      background-color: var(--outline);
+    }
+
+    .tree-crossbar {
+      width: 50%;
+      height: var(--space-lg);
+      border-top: 2px solid var(--outline);
+      border-left: 2px solid var(--outline);
+      border-right: 2px solid var(--outline);
+      border-top-left-radius: var(--rounded);
+      border-top-right-radius: var(--rounded);
+    }
+
+    .branches-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      width: 100%;
+      align-items: start;
+    }
+
+    .branches-wrapper * {
+      min-width: 0;
+    }
+
+    .branch-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .branch-group-header {
+      background-color: var(--surface-container-high);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .node-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    .node-header {
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .node-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .sub-nodes-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-node {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node.active {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .sub-node-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: none;
+      text-align: left;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      cursor: pointer;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node-trigger:hover {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .sub-node.active .sub-node-trigger {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--hairline);
+    }
+
+    .sub-node-title {
+      flex: 1 1 auto;
+    }
+
+    .toggle-symbol {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .toggle-symbol {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .sub-content {
+      display: none;
+      padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .sub-content {
+      display: block;
+    }
+
+    .sub-content ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-content li {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+
+    .sub-content li strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .sub-content li em {
+      font-style: italic;
+    }
+
+    @media (max-width: 860px) {
+      .tree-crossbar {
+        display: none;
+      }
+
+      .tree-stem {
+        height: var(--space-md);
+      }
+
+      .branches-wrapper {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: var(--space-md) var(--space-md);
+      }
+
+      .container {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .root-node {
+        width: 100%;
+        padding: var(--space-md);
+      }
+
+      .node-card {
+        padding: var(--space-md);
+      }
+
+      .sub-content {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+      </nav>
+      <h1>Developments in Christian Thought: Knowledge of God’s Existence</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="mindmap">
+      <div class="root-stage">
+        <div class="root-node">Knowledge of God’s existence</div>
+        <div class="utility-controls">
+          <button type="button" class="utility-btn" onclick="expandAll()">Expand all</button>
+          <button type="button" class="utility-btn" onclick="collapseAll()">Collapse all</button>
+        </div>
+        <div class="tree-stem" aria-hidden="true"></div>
+        <div class="tree-crossbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="branches-wrapper">
+        <!-- LEFT COLUMN: Knowledge and understanding -->
+        <section class="branch-column" aria-label="Knowledge and understanding">
+          <div class="branch-group-header">Knowledge and understanding</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Natural knowledge of God’s existence</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Meaning of knowing God and key theological approaches</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Propositional vs. personal knowledge:</strong> Claiming to know <em>that</em> God exists is a factual claim explored through <em>a priori</em> reasoning (such as <strong>Anselm</strong> and <strong>René Descartes</strong>) or <em>a posteriori</em> reasoning (such as <strong>Thomas Aquinas</strong>), whereas saying “I know God” expresses direct, intimate trust and personal faith <em>in</em> God.</li>
+                    <li><strong>Natural theology and general revelation:</strong> Holds that human reason and observation can access <strong>general revelation</strong> through creation, yielding <strong>natural knowledge</strong> of God as Creator, first cause, necessary being, or designer (for example via cosmological, teleological, and ontological arguments).</li>
+                    <li><strong>Revealed theology and special revelation:</strong> Holds that faith accesses <strong>special revelation</strong> (God’s decisive acts in history, above all the incarnation), producing <strong>revealed knowledge</strong> of distinctively Christian truths such as the Trinity, incarnation, and redemption; <strong>fideism</strong> argues that revealed theology is the <em>only</em> valid way to know God.</li>
+                    <li><strong>Athens and Jerusalem:</strong> Early Church Father <strong>Tertullian</strong> asked, <em>“What has Athens to do with Jerusalem?”</em> to contrast Greek philosophy with Christian faith, and <strong>Blaise Pascal</strong> distinguished the <em>“God of Abraham, God of Isaac, God of Jacob”</em> from the God <em>“of the philosophers”</em>. While Protestant Reformers <strong>Martin Luther</strong> and <strong>John Calvin</strong> rejected grounding theology on Plato or Aristotle, <strong>Pope John Paul II</strong> taught that <em>“Faith and reason are like two wings on which the human spirit rises to the contemplation of truth.”</em></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Innate sense of the divine</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Calvin’s <em>sensus divinitatis</em>:</strong> <strong>John Calvin</strong> argued that God placed an innate sense of divinity (<em>sensus divinitatis</em>) in the hearts of all people alongside a <em>“seed of religion”</em> (<em>semen religionis</em>) that prompts prayer and worship; he pointed to religious belief even among remote peoples as evidence of this universal awareness.</li>
+                    <li><strong>Biblical, classical, and Catholic parallels:</strong> <strong>Romans 1:18–21</strong> declares that God’s <em>“invisible qualities… have been clearly seen, being understood from what has been made, so that people are without excuse”</em>. <strong>Cicero</strong> (first century BCE) similarly argued that widespread belief in deities reflects an innate human inclination, and the <strong>Catechism of the Catholic Church</strong> teaches that <em>“the desire for God is written in the human heart”</em> because humanity is made <em>in imago Dei</em> (in the image of God).</li>
+                    <li><strong>Challenges from anthropology, psychology, and atheism:</strong> Anthropological research shows many traditional cultures focus on spirits and ancestors rather than a single Creator, and modern secularisation (for instance in northern Europe) demonstrates widespread unbelief. <strong>David Hume</strong> argued that religious belief is neither universal nor innate, while <strong>Sigmund Freud</strong> dismissed religious belief as a psychological illusion fulfilling <em>“the oldest, strongest and most urgent wishes of mankind”</em> for an eternal father figure.</li>
+                    <li><strong>Noetic effect of sin:</strong> <strong>Alvin Plantinga</strong> defended Calvin by proposing that sin has a <em>noetic effect</em> that clouds or blocks the <em>sensus divinitatis</em>, though critics observe that many atheists live morally exemplary lives and that highly secular societies are often among the least violent.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Knowledge through the order of creation</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Aquinas’ <em>a posteriori</em> natural theology:</strong> <strong>Thomas Aquinas</strong> maintained that while finite minds cannot comprehend God’s infinite nature, reason can infer God’s existence (through the cosmological and teleological arguments), God’s moral order (Natural Law via <em>synderesis</em>), and God’s attributes by analogy (analogy of attribution and analogy of proportion). He rejected the ontological argument because he thought it would render faith unnecessary, arguing instead that contemplating creation supports devotion with awe and love.</li>
+                    <li><strong>Order in scripture and science:</strong> <strong>Psalm 8:3–4</strong> looks to the heavens, moon, and stars as <em>“the work of your fingers”</em> to infer a mindful, caring Creator; in modern dialogue between science and religion, <strong>John Polkinghorne</strong> argued that scientific inquiry into a rationally ordered universe aligns naturally with natural theology.</li>
+                    <li><strong>Paul at the Areopagus (<em>Acts 17:16–34</em>):</strong> Addressing Greek philosophers in Athens, Paul appeals to creation (<em>“the God who made the world…”</em>), cites pagan poets, and reinterprets their altar <em>“to an unknown God”</em>, affirming that God is <em>“not far from each one of us”</em> before proclaiming the resurrection of Jesus—showing how natural observation can open the path to Christian revelation.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>The Fall and human capacity to know God</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Sin and the corruption of reason</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>The Fall narrative (<em>Genesis 3</em>):</strong> Depicts humanity’s disobedience as damaging human nature, distorting both desire and intellect, and grounding pessimistic views of unaided human reason.</li>
+                    <li><strong>Augustine on original sin:</strong> <strong>Augustine</strong> taught that original sin so thoroughly corrupted human nature and reason that humanity cannot reliably discover God or true morality apart from divine grace.</li>
+                    <li><strong>Karl Barth’s “No!” to natural theology:</strong> Echoing Augustine, <strong>Karl Barth</strong> insisted that <em>“the finite has no capacity for the infinite”</em> and famously answered <em>“No!”</em> to Emil Brunner’s defence of natural theology. Drawing on <strong>Romans 1:25</strong> (humans <em>“exchanged the truth for a lie”</em> and worshipped created things rather than the Creator), Barth warned that natural theology breeds idolatry, nationalism, and ideological arrogance such as Nazism.</li>
+                    <li><strong>Anthropocentric theology:</strong> <strong>Stanley Grenz</strong> and <strong>Roger Olson</strong> summarise Barth’s use of Romans 1 by arguing that anchoring theology in human reason creates an anthropocentric theology open to political distortion; as <strong>Andrew Moore</strong> notes, Barth rejected natural theology because it claims a place in human thought belonging solely to Christ, the living Word.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Reason damaged or intact after the Fall</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Aquinas on surviving rationality:</strong> <strong>Thomas Aquinas</strong> argued that the Fall stripped humanity of <em>original justice</em> (harmony with God) rather than destroying rationality itself: only rational creatures can sin, <em>synderesis</em> still inclines people toward the good, and with grace reason can uncover partial truths about God.</li>
+                    <li><strong>Emil Brunner’s “point of contact”:</strong> Appealing to <strong>Psalm 8</strong> (human dignity and rationality crowned below the angels), <strong>Emil Brunner</strong> distinguished the destroyed <em>material image</em> of God (right relationship with God) from the surviving <em>formal image</em> (reason, language, and moral responsibility), leaving a <em>“point of contact”</em> through which people can discern God’s preserving grace in creation.</li>
+                    <li><strong>Pelagius and moral progress:</strong> <strong>Pelagius</strong> rejected literal inherited sin in <strong>Genesis 3</strong>, arguing humans become sinful only because they are <em>“educated in evil”</em> through bad social examples while reason remains intact; similarly, <strong>Steven Pinker</strong> and <strong>Martin Luther King Jr.</strong> cite historical moral progress as evidence against a totally corrupted human nature.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Revealed knowledge of God’s existence</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Knowledge through faith and grace</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Foundation of faith and grace:</strong> Across Christian traditions, faith is central, and knowledge of God depends on God’s gracious initiative in revealing himself rather than human achievement alone.</li>
+                    <li><strong>Protestant emphasis (<em>Calvin</em> and <em>Barth</em>):</strong> <strong>John Calvin</strong> held that natural theology may point to a Creator but cannot reveal God’s character or <em>“what is conducive to his glory”</em>; the human mind must passively receive revelation in Scripture and Christ, while the Holy Spirit alone bestows saving faith as an unmerited act of grace. <strong>Karl Barth</strong> maintained that revelation alone provides genuine knowledge of God.</li>
+                    <li><strong>Catholic emphasis (<em>Aquinas</em> and human freedom):</strong> Catholic theology stresses that revealed knowledge is necessary because God is wholly other (the Creator–creature distinction); <strong>Thomas Aquinas</strong> argued reason supports faith without replacing it, and Catholic teaching holds that while the Holy Spirit guides believers, faith remains a <em>freely chosen</em> human response that can be resisted to preserve freedom.</li>
+                    <li><strong>Epistemic distance (<em>John Hick</em>):</strong> <strong>John Hick</strong> argued that God places himself at an <em>“epistemic distance”</em> so that human beings are not overwhelmed by undeniable proof and remain free to choose faith willingly.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Full revelation in Jesus Christ</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Jesus as God’s ultimate self-revelation:</strong> Christians affirm that God is revealed most fully in the person of <strong>Jesus Christ</strong>—through his incarnation, life and ministry, atoning death, and triumphant resurrection.</li>
+                    <li><strong>Channels of revealed knowledge:</strong> Revealed truth is mediated through <strong>Scripture</strong> as the inspired record of God’s self-disclosure (such as revealing the divine name <em>YHWH</em> to Moses in <strong>Exodus</strong>), the <strong>Church</strong> as the living witness, and the <strong>Holy Spirit</strong>, whom Jesus promises in <strong>John 14:26</strong>: <em>“the Advocate, the Holy Spirit, whom the Father will send in my name, will teach you all things and will remind you of everything I have said to you.”</em></li>
+                    <li><strong>Revelation completing reason (<em>Acts 17</em>):</strong> When Paul moves from speaking about creation and Greek poetry to proclaiming Jesus’ resurrection in <strong>Acts 17:16–34</strong>, he demonstrates that special revelation in Christ completes and corrects what natural reason can only glimpse from afar.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Analysis and evaluation -->
+        <section class="branch-column" aria-label="Analysis and evaluation">
+          <div class="branch-group-header">Analysis and evaluation</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Can God be known through reason alone?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that reason can discover God</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Evidence from order and causation:</strong> <strong>Thomas Aquinas</strong> argued that <em>a posteriori</em> reasoning from motion, cause, contingency, and purpose demonstrates God’s existence and moral law, supported by <strong>Romans 1:20</strong> and <strong>Psalm 8:3–4</strong>; <strong>John Polkinghorne</strong> highlights how the deep mathematical intelligibility of the universe invites natural theological reflection.</li>
+                    <li><strong>Universal inclination and design of reason:</strong> <strong>Cicero</strong> pointed to the near-universality of religious belief, <strong>John Calvin</strong> appealed to the <em>sensus divinitatis</em>, and the <strong>Catechism of the Catholic Church</strong> teaches that reason made <em>in imago Dei</em> is ordered to point back to its Creator.</li>
+                    <li><strong>Rational discrimination between beliefs:</strong> Reason is indispensable for distinguishing epistemically justified faith from irrational credulity (such as belief in Santa Claus), showing why belief in God can align with rational inquiry.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that reason alone is insufficient</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Sin, divine otherness, and epistemic distance:</strong> <strong>Karl Barth</strong> maintained that fallen human reason cannot bridge the infinite gap to God, while <strong>John Hick</strong> noted that God preserves human freedom by maintaining an <em>epistemic distance</em> that precludes coercive rational proof; even <strong>Aquinas</strong> agreed that core saving truths exceed unaided reason.</li>
+                    <li><strong>Unfalsifiability and non-religious explanations:</strong> Widespread atheism (noted by <strong>David Hume</strong>) and conflicting religious concepts undermine claims of a universal innate knowledge; dismissing unbelief as sin’s <em>noetic effect</em> risks making innate knowledge unfalsifiable, while <strong>Sigmund Freud</strong> offered a purely psychological explanation of religious desire.</li>
+                    <li><strong>Tension between sensing and reasoning:</strong> Even <strong>Romans 1:20</strong> speaks of God’s qualities being <em>“understood”</em> rather than merely felt, challenging Calvin’s non-inferential <em>sensus divinitatis</em> without resolving whether reason alone suffices for faith.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Has the Fall removed all natural knowledge of God?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that the Fall removed natural knowledge</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Total corruption of human faculties:</strong> Reading <strong>Genesis 3</strong> alongside <strong>Augustine</strong>, <strong>Karl Barth</strong> argued that original sin corrupted human reason so completely that natural capacities yield only distortion in theology.</li>
+                    <li><strong>Idolatry and ideological corruption (<em>Romans 1:25</em>):</strong> Barth interpreted <strong>Romans 1:25</strong> as a direct indictment of natural theology: fallen humans mistake creation for God, producing idolatry, nationalism, and political evil such as Nazism—a danger <strong>Stanley Grenz</strong> and <strong>Roger Olson</strong> trace to anthropocentric theology.</li>
+                    <li><strong>Cognitive impairment (<em>Alvin Plantinga</em>):</strong> Even within a Reformed defence of the <em>sensus divinitatis</em>, <strong>Plantinga</strong> concedes that sin’s <em>noetic effect</em> severely damages human cognitive reliability regarding God.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that natural knowledge survives the Fall</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Surviving rationality and formal image:</strong> <strong>Thomas Aquinas</strong> argued the Fall destroyed <em>original justice</em> rather than human rationality (with <em>synderesis</em> intact), while <strong>Emil Brunner</strong> (citing <strong>Psalm 8</strong>) held that the <em>formal image</em> of God endures as a <em>“point of contact”</em> for recognising God’s preserving grace in creation.</li>
+                    <li><strong>Apostolic precedent (<em>Acts 17</em>):</strong> Paul’s speech in <strong>Acts 17:16–34</strong> affirms that pagan thinkers had already used reason to seek God through creation, demonstrating that the Fall did not extinguish all natural awareness.</li>
+                    <li><strong>Rejection of total depravity:</strong> <strong>Pelagius</strong> denied that <strong>Genesis 3</strong> corrupted human nature at all, and <strong>Steven Pinker</strong> and <strong>Martin Luther King Jr.</strong> point to observable moral progress as evidence that human reason and moral insight remain functional.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Is faith sufficient for belief, and is belief in existence enough for trust?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that faith is sufficient and distinct from mere assent</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Self-authenticating revelation and grace:</strong> For <strong>fideists</strong>, <strong>Tertullian</strong>, <strong>John Calvin</strong>, and <strong>Karl Barth</strong>, faith grounded in God’s gracious self-revelation in <strong>Jesus Christ</strong> needs no rational proof from Greek philosophy; as <strong>Blaise Pascal</strong> noted, the God of Abraham is known by faith rather than philosophical deduction.</li>
+                    <li><strong>Belief <em>that</em> vs. personal trust:</strong> Merely believing <em>that</em> a Creator or first cause exists does not amount to putting one’s trust in God; genuine Christian faith involves relational commitment, prayer, worship, and repentance.</li>
+                    <li><strong>Knowing God’s glory (<em>Calvin</em>):</strong> Natural knowledge cannot reveal how to glorify God or receive salvation, which requires the Holy Spirit awakening personal trust in Christ.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that faith needs reason and requires active relationship</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Critique of blind faith:</strong> <strong>Richard Dawkins</strong> argues that <em>“Faith is the great cop-out, the great excuse to evade the need to think”</em>; without rational scrutiny, fideism cannot explain why one revealed claim should be trusted over another.</li>
+                    <li><strong>Reason supporting and guiding trust:</strong> <strong>Thomas Aquinas</strong> and <strong>Pope John Paul II</strong> (<em>“two wings”</em>) argue that reason strengthens faith and guards against superstition, while even those persuaded by philosophical arguments find they must still take a personal step of prayer, Scripture reading, and trust in Christ.</li>
+                    <li><strong>Insufficiency of bare existence:</strong> Propositional assent to God’s existence can leave a person indifferent or fearful; putting trust in God requires knowing God’s gracious character as revealed in Jesus’ death and resurrection.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Is natural knowledge of God the same as revealed knowledge?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that they are complementary or two sides of one disclosure</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>One divine source:</strong> Natural knowledge can be understood as what God chooses to disclose to human reason through creation, guided by the Holy Spirit—meaning both natural and revealed knowledge stem from God’s initiative.</li>
+                    <li><strong>Faith seeking understanding:</strong> <strong>Thomas Aquinas</strong>, the <strong>Catechism of the Catholic Church</strong>, and Paul’s approach in <strong>Acts 17</strong> present natural and revealed theology as complementary stages on a single journey, avoiding a sharp false dichotomy between blind faith and cold reason.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that they are fundamentally different</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Opposite directions and methods:</strong> Natural theology works <em>upward</em> from observation and reason without assuming God exists, yielding propositional <em>“belief that”</em>, whereas revealed theology starts <em>from</em> God’s self-disclosure in reverence and worship, cultivating personal <em>“faith in”</em>.</li>
+                    <li><strong>Distinct content and purpose:</strong> General revelation yields limited truths (first cause, designer, Creator), whereas special revelation in <strong>Jesus Christ</strong> and <strong>Scripture</strong> (<strong>Exodus</strong>, <strong>John 14:26</strong>) discloses the Trinity, incarnation, atonement, and salvation.</li>
+                    <li><strong>Barth’s warning against rivalry:</strong> For <strong>Karl Barth</strong>, natural and revealed knowledge are incompatible rather than continuous, since natural theology erects a human rival beside Christ, the living Word; for <strong>Aquinas</strong>, they are distinct yet ordered so that natural theology remains subordinate to revealed theology.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleNode(trigger) {
+      if (!trigger) return;
+      const subNode = trigger.closest('.sub-node');
+      if (!subNode) return;
+      const isActive = subNode.classList.toggle('active');
+      trigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      const symbol = trigger.querySelector('.toggle-symbol');
+      if (symbol) {
+        symbol.textContent = isActive ? '−' : '+';
+      }
+    }
+
+    function expandAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.add('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '−';
+      });
+    }
+
+    function collapseAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.remove('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '+';
+      });
+    }
+  </script>
+</body>
+</html>
