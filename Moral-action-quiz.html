@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retrieval Quiz: Christian Moral Action</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --error: #b91c1c;
+      --positive: #15803d;
+      --focus: #0369a1;
+
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .quiz-option:focus-visible,
+    .quiz-btn-primary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .quiz-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .quiz-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-option.correct {
+      background-color: #dcfce7;
+      border-color: var(--positive);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background-color: #fee2e2;
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback strong {
+      color: var(--on-surface);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .quiz-btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      border: 1px solid var(--primary-hover);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .quiz-btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .quiz-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Full Answer Key Section */
+    .answer-key {
+      display: none;
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .answer-key.visible {
+      display: block;
+    }
+
+    .answer-key h2 {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .answer-item {
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .answer-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .answer-item-q {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-a {
+      color: var(--positive);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-exp {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: var(--space-md); }
+      .container { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+      .quiz-card, .answer-key { padding: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+        <a href="Moral-action.html" class="nav-btn">← Mind map</a>
+      </nav>
+      <h1>Retrieval Quiz: Christian Moral Action</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="utility-controls">
+      <button type="button" class="utility-btn" onclick="restartQuiz()">Restart quiz</button>
+      <button type="button" class="utility-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Show all answers</button>
+    </div>
+
+    <section class="quiz-card" aria-label="Interactive retrieval quiz">
+      <div class="quiz-header">
+        <h2>Interactive Questions</h2>
+        <div class="quiz-meta" id="quiz-status">Question 1 of 12 · Score: 0</div>
+      </div>
+
+      <p class="quiz-question" id="quiz-question"></p>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="utility-btn" onclick="restartQuiz()">Reset</button>
+        <button type="button" class="quiz-btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>Next question →</button>
+      </div>
+    </section>
+
+    <section class="answer-key" id="answer-key" aria-label="Full answer key">
+      <h2>Full Answer Key &amp; Explanations</h2>
+      <div id="answer-key-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. What did Bonhoeffer argue was the third and final stage of the Church's response to an unjust state?",
+        options: [
+          "To remain strictly neutral and focus only on private prayer",
+          "To drive a spoke into the wheel itself through direct action against the state",
+          "To obey Romans 13 without exception in order to preserve social order",
+          "To petition the League of Nations while continuing to teach in state seminaries"
+        ],
+        correct: 1,
+        explanation: "Bonhoeffer outlined three escalating duties: (1) question the state's legitimacy, (2) aid victims regardless of Church membership, and (3) 'drive a spoke into the wheel itself' when the state systematically produces evil."
+      },
+      {
+        question: "2. What criticism did Bonhoeffer make of the 1934 Barmen Declaration?",
+        options: [
+          "It rejected the authority of Scripture",
+          "It gave too much political power to Karl Barth",
+          "It lacked clarity on the Jewish question and needed to focus on minorities",
+          "It was written in prison without consultation with the Confessing Church"
+        ],
+        correct: 2,
+        explanation: "While the Barmen Declaration affirmed that Jesus Christ is the one Word of God, Bonhoeffer critiqued it for lacking clarity on the Jewish question and argued the Church must transcend national boundaries."
+      },
+      {
+        question: "3. Which biblical passage is most commonly used to support a Christian's duty to obey governing authorities?",
+        options: [
+          "Romans 13:1–7",
+          "Acts 5:29",
+          "Mark 8:34–35",
+          "Acts 2:42–47"
+        ],
+        correct: 0,
+        explanation: "Romans 13:1–7 teaches that governing authorities are 'the minister of God to thee for good'. By contrast, Acts 5:29 ('We must obey God rather than human beings') limits state authority."
+      },
+      {
+        question: "4. In The Cost of Discipleship (1937), how does Bonhoeffer define 'cheap grace'?",
+        options: [
+          "Grace earned by performing strict monastic disciplines",
+          "Grace 'sold' without demanding repentance, discipleship, or the cross",
+          "Grace offered only to members of the Confessing Church",
+          "Grace that requires Christians to live in complete poverty"
+        ],
+        correct: 1,
+        explanation: "Bonhoeffer describes cheap grace as 'grace without discipleship, grace without the cross, grace without Jesus Christ'—offering forgiveness without transformed living."
+      },
+      {
+        question: "5. What did Bonhoeffer mean by calling inherited moral principles 'rusty swords'?",
+        options: [
+          "They are violent methods that violate Christian pacifism",
+          "They are obsolete rules from previous eras that cannot effectively fight evil today",
+          "They are Catholic traditions that Lutherans must reject",
+          "They are biblical laws that only apply to Old Testament Israel"
+        ],
+        correct: 1,
+        explanation: "Following a Neo-Orthodox view of Scripture, Bonhoeffer argued that rigid, pre-packaged moral rules ('rusty swords') fail in concrete crises; instead, God's will is discerned in a living encounter with Christ."
+      },
+      {
+        question: "6. According to Bonhoeffer, when does God's will become clear to the Christian?",
+        options: [
+          "Only after consulting Church hierarchy and natural law",
+          "In advance, by memorising universal moral rules",
+          "At the moment of action, when we allow ourselves to be 'interrupted by God'",
+          "Through private mystical visions separated from everyday life"
+        ],
+        correct: 2,
+        explanation: "Bonhoeffer held that it is not necessary to know God's will for every individual situation in advance, so long as one knows it for the whole of a life and responds to neighbours in the moment."
+      },
+      {
+        question: "7. What did Bonhoeffer contrast his underground seminary at Finkenwalde with?",
+        options: [
+          "The 'false community' of German nationalism",
+          "The early Church described in Acts 2 and 4",
+          "The Parable of the Good Samaritan",
+          "The secular universities of the USA"
+        ],
+        correct: 0,
+        explanation: "In Life Together (1939), Bonhoeffer contrasted genuine Christian fellowship (rooted in prayer, patience, confession, and Scripture) with the 'false community' of German nationalism."
+      },
+      {
+        question: "8. In Letters and Papers from Prison, what does 'the view from below' refer to?",
+        options: [
+          "Viewing human nature as fallen and incapable of good",
+          "Seeing history from the perspective of the outcast and oppressed",
+          "Evaluating politics solely from the standpoint of military intelligence",
+          "Rejecting the authority of the Barmen Declaration"
+        ],
+        correct: 1,
+        explanation: "Bonhoeffer wrote of seeing history 'from below, from the perspective of the outcast'—standing in solidarity with those suffering under injustice."
+      },
+      {
+        question: "9. What does Bonhoeffer mean by 'religionless Christianity' in a 'world come of age'?",
+        options: [
+          "Abolishing God, prayer, and the Church in favour of secular humanism",
+          "Using God as a 'God of the gaps' where science has no answers",
+          "Stripping away outdated religious forms so God is encountered at the centre of worldly responsibility",
+          "Replacing the Bible with modern psychology and politics"
+        ],
+        correct: 2,
+        explanation: "Bonhoeffer rejected using God to plug gaps in human knowledge. Religionless Christianity places faith at the centre of ordinary life and service: 'The Church is the Church only when it exists for others.'"
+      },
+      {
+        question: "10. Which real-world examples are used to evaluate the danger of claiming 'God's will' for illegal or violent action?",
+        options: [
+          "Karl Barth and Eberhard Bethge",
+          "Nazi belt buckles ('God on our side'), Paul Hill, and George Bush",
+          "Stanley Hauerwas and John W. de Gruchy",
+          "Martin Luther and the Pastors' Emergency League"
+        ],
+        correct: 1,
+        explanation: "Critics note that claiming divine sanction for violence can be abused—seen in Nazi belt buckles, Paul Hill citing Bonhoeffer after murdering an abortion doctor, and George Bush citing him for the War on Terror."
+      },
+      {
+        question: "11. Which of the following is an AO2 criticism that Bonhoeffer's view of Christian life is unrealistic?",
+        options: [
+          "Humans are equal because they are made in God's image",
+          "It aligns too closely with the early Church in Acts 2 and 4",
+          "Finkenwalde's monastic rhythm and depth of Bible study are impractical for ordinary Christians with families and jobs",
+          "It encourages Christians to challenge materialistic values"
+        ],
+        correct: 2,
+        explanation: "Critics argue that Finkenwalde's intensive schedule expects too much Bible-reading depth, overlooks personal commitment, and is inaccessible to Christians balancing everyday responsibilities."
+      },
+      {
+        question: "12. Why do some critics argue Bonhoeffer places 'too much emphasis on suffering'?",
+        options: [
+          "Because Jesus suffered in place of humans and his resurrection overcame suffering",
+          "Because Bonhoeffer refused to return to Germany from the USA",
+          "Because John W. de Gruchy showed suffering has no place in South African theology",
+          "Because costly grace means Christians should avoid all political involvement"
+        ],
+        correct: 0,
+        explanation: "Critics argue that Jesus suffered in place of humanity and overcame suffering through the resurrection, and that a spirituality forged under extreme Nazi oppression is not universal."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      answered = false;
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(idx);
+        optionsEl.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('visible');
+      feedbackEl.innerHTML = '';
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === quizData.length - 1 ? 'Finish quiz →' : 'Next question →';
+    }
+
+    function selectOption(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentIndex];
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      if (selectedIndex === q.correct) {
+        score++;
+      }
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prefix = selectedIndex === q.correct ? '<strong>Correct:</strong> ' : '<strong>Not quite:</strong> ';
+      feedbackEl.innerHTML = prefix + q.explanation;
+      feedbackEl.classList.add('visible');
+
+      document.getElementById('quiz-next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('quiz-status').textContent =
+        `Completed · Final Score: ${score} / ${quizData.length}`;
+      document.getElementById('quiz-question').textContent =
+        `You scored ${score} out of ${quizData.length} (${Math.round((score / quizData.length) * 100)}%).`;
+      document.getElementById('quiz-options').innerHTML = '';
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.innerHTML = '<strong>Tip:</strong> Click <strong>Show all answers</strong> above to review the full answer key, or click <strong>Restart quiz</strong> to try again.';
+      feedbackEl.classList.add('visible');
+      document.getElementById('quiz-next-btn').disabled = true;
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function buildAnswerKey() {
+      const list = document.getElementById('answer-key-list');
+      list.innerHTML = '';
+      quizData.forEach((q) => {
+        const item = document.createElement('div');
+        item.className = 'answer-item';
+        item.innerHTML = `
+          <p class="answer-item-q">${q.question}</p>
+          <p class="answer-item-a">Answer: ${q.options[q.correct]}</p>
+          <p class="answer-item-exp">${q.explanation}</p>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function toggleAnswerKey() {
+      const key = document.getElementById('answer-key');
+      const btn = document.getElementById('toggle-key-btn');
+      const isVisible = key.classList.toggle('visible');
+      btn.textContent = isVisible ? 'Hide all answers' : 'Show all answers';
+    }
+
+    buildAnswerKey();
+    renderQuestion();
+  </script>
+</body>
+</html>
