@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retrieval Quiz: The Person of Jesus Christ</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --error: #b91c1c;
+      --positive: #15803d;
+      --focus: #0369a1;
+
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .quiz-option:focus-visible,
+    .quiz-btn-primary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .quiz-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .quiz-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-option.correct {
+      background-color: #dcfce7;
+      border-color: var(--positive);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background-color: #fee2e2;
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback strong {
+      color: var(--on-surface);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .quiz-btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      border: 1px solid var(--primary-hover);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .quiz-btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .quiz-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Full Answer Key Section */
+    .answer-key {
+      display: none;
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .answer-key.visible {
+      display: block;
+    }
+
+    .answer-key h2 {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .answer-item {
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .answer-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .answer-item-q {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-a {
+      color: var(--positive);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-exp {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: var(--space-md); }
+      .container { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+      .quiz-card, .answer-key { padding: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+        <a href="Jesus.html" class="nav-btn">← Mind map</a>
+      </nav>
+      <h1>Retrieval Quiz: The Person of Jesus Christ</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="utility-controls">
+      <button type="button" class="utility-btn" onclick="restartQuiz()">Restart quiz</button>
+      <button type="button" class="utility-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Show all answers</button>
+    </div>
+
+    <section class="quiz-card" aria-label="Interactive retrieval quiz">
+      <div class="quiz-header">
+        <h2>Interactive Questions</h2>
+        <div class="quiz-meta" id="quiz-status">Question 1 of 12 · Score: 0</div>
+      </div>
+
+      <p class="quiz-question" id="quiz-question"></p>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="utility-btn" onclick="restartQuiz()">Reset</button>
+        <button type="button" class="quiz-btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>Next question →</button>
+      </div>
+    </section>
+
+    <section class="answer-key" id="answer-key" aria-label="Full answer key">
+      <h2>Full Answer Key &amp; Explanations</h2>
+      <div id="answer-key-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. How did the Council of Chalcedon (451) define the person of Jesus Christ?",
+        options: [
+          "As a created being subordinate to God the Father",
+          "As one person in two natures—fully divine and fully human—without confusion, change, division, or separation",
+          "As a divine spirit who only appeared to have a physical human body",
+          "As two separate persons—one human and one divine—acting together"
+        ],
+        correct: 1,
+        explanation: "The Chalcedonian Definition (451) settled Christological controversies by affirming Jesus as one person in two natures (fully divine and fully human), rejecting Docetism, Arianism, Nestorianism, and Monophysitism."
+      },
+      {
+        question: "2. What does 'kenosis' (Philippians 2:7) refer to in Christian theology?",
+        options: [
+          "Christ's 'emptying' of himself to take the form of a servant and become human",
+          "The Jewish expectation of a military Messiah descended from King David",
+          "The process of demythologising the New Testament",
+          "The Pharisees' strict adherence to ritual purity laws"
+        ],
+        correct: 0,
+        explanation: "Kenosis (Greek for 'emptying') comes from Philippians 2:7, teaching that Christ emptied himself to take human servant-form, allowing human limitation and suffering to reveal God's self-giving love."
+      },
+      {
+        question: "3. Who coined the distinction between the 'Jesus of History' and the 'Christ of Faith'?",
+        options: [
+          "Gustavo Gutiérrez",
+          "Rudolf Bultmann",
+          "Martin Kähler",
+          "Albert Schweitzer"
+        ],
+        correct: 2,
+        explanation: "Nineteenth-century German theologian Martin Kähler coined the distinction between the historical Jesus accessible to historians and the risen Christ proclaimed in the faith and worship of the Church."
+      },
+      {
+        question: "4. How did Rudolf Bultmann respond to the New Testament's miraculous and mythological world-picture?",
+        options: [
+          "He argued that every miracle must be verified by historical-critical proof before faith is possible",
+          "He called for demythologising the New Testament, arguing that the existential Christ of faith matters rather than historical details",
+          "He concluded that Jesus was primarily a political revolutionary linked to the Zealots",
+          "He rejected the Synoptic Gospels in favour of literalist readings of John's Gospel"
+        ],
+        correct: 1,
+        explanation: "Rudolf Bultmann argued that the New Testament's mythic world-picture should be demythologised to uncover its existential challenge, stressing the proclaimed Christ of faith over recoverable biography."
+      },
+      {
+        question: "5. In Mark 6:47–52 (Jesus walking on water), what is the significance of Jesus saying 'It is I' and stilling the wind?",
+        options: [
+          "It echoes Old Testament imagery of God alone treading the sea, though the disciples' hardened hearts show they fail to grasp his identity",
+          "It proves Jesus was only a human wisdom teacher with no divine authority",
+          "It shows the Pharisees immediately recognising Jesus as the Son of Man",
+          "It demonstrates that Jesus refused to perform nature miracles"
+        ],
+        correct: 0,
+        explanation: "Walking across the sea and calming the storm echo Old Testament depictions of God's mastery over chaos, pointing to divine identity even as the disciples fail to understand."
+      },
+      {
+        question: "6. In John 9:1–41 (healing the man born blind), what contrast does the narrative draw?",
+        options: [
+          "Between Zealot revolutionaries and Roman tax collectors",
+          "Between the healed man's growing faith (from calling Jesus a man, to a prophet, to worshipping the Son of Man) and the Pharisees' spiritual blindness",
+          "Between Jesus' teaching on oaths and his teaching on non-retaliation",
+          "Between the younger son's repentance and the elder brother's generosity"
+        ],
+        correct: 1,
+        explanation: "Declaring himself 'the light of the world' and rejecting the idea that disability is caused by sin, Jesus leads the healed man to full worship while the physically sighted Pharisees become spiritually blind."
+      },
+      {
+        question: "7. Why did John Hick argue that the Incarnation makes more sense as a metaphor?",
+        options: [
+          "Because he believed Jesus never existed as a historical figure",
+          "Because he argued it is incoherent for one person to be both fully human and fully divine, as divine omniscience would undermine genuine human limitation",
+          "Because he thought Jesus was only a Zealot leader executed by Rome",
+          "Because he claimed the Council of Chalcedon taught Monophysitism"
+        ],
+        correct: 1,
+        explanation: "John Hick argued that being simultaneously fully divine and fully human is incoherent (for instance, questioning himself in Gethsemane or on the cross), proposing instead that Jesus metaphorically embodied God's love as one of many wise teachers."
+      },
+      {
+        question: "8. In John's Gospel, which Greek term is used to personify Jesus as the divine reason through which God created the universe?",
+        options: [
+          "Kenosis",
+          "Apodidomi",
+          "Logos",
+          "Orthopraxis"
+        ],
+        correct: 2,
+        explanation: "Building on the Greek concept of wisdom (sophia), John's Gospel personifies Jesus as the logos—the Word or essence of divine reason through which God created the universe."
+      },
+      {
+        question: "9. How does Jesus teach about Torah in the Sermon on the Mount (Matthew 5:17–48)?",
+        options: [
+          "He abolishes the Law completely and replaces it with Roman civic law",
+          "He declares he came not to abolish the Law but to fulfil it, intensifying it to inner motives such as anger, lust, and enemy-love",
+          "He limits forgiveness to seven times and forbids praying for enemies",
+          "He teaches that outward ritual compliance is all that matters"
+        ],
+        correct: 1,
+        explanation: "In Matthew 5:17–48, Jesus intensifies Torah from outward compliance to internal purity and moral motivation—equating anger with murder and lust with adultery, and commanding non-retaliation and love of enemies."
+      },
+      {
+        question: "10. What does Gustavo Gutiérrez mean by calling Jesus the liberator of the poor?",
+        options: [
+          "That salvation is purely private and takes place only after death",
+          "That the Kingdom of God includes social and political transformation now, reflecting a preferential option for the poor (Matthew 25:40)",
+          "That Jesus led an armed military rebellion against the Roman Empire",
+          "That moral teaching on forgiveness is irrelevant to Christian discipleship"
+        ],
+        correct: 1,
+        explanation: "Gustavo Gutiérrez, the Father of Liberation Theology, argues that Jesus identifies with the marginalised (Matthew 25:40) and that salvation includes liberation from poverty, injustice, and oppression within history."
+      },
+      {
+        question: "11. In Mark 5:24–34 (the woman with a haemorrhage) and Luke 10:25–37 (the Good Samaritan), how does Jesus enact liberation?",
+        options: [
+          "By endorsing strict purity barriers that exclude outsiders and ritual outcasts",
+          "By restoring a marginalised woman publicly as 'daughter' and making a distrusted Samaritan outsider the model of neighbourly mercy",
+          "By advising the lawyer to avoid helping injured travellers",
+          "By instructing his disciples to take up swords against the Sadducees"
+        ],
+        correct: 1,
+        explanation: "In Mark 5, Jesus brings physical, social, and religious liberation to an outcast woman; in Luke 10, he breaks ethnic and religious barriers by showing a Samaritan enacting covenantal mercy while religious figures pass by."
+      },
+      {
+        question: "12. Which historical criticism challenges Reza Aslan's portrayal of Jesus as a Zealot revolutionary?",
+        options: [
+          "The Zealot Party did not exist until around 30 years after Jesus' death, and Jesus rejected violent revolt by teaching 'Blessed are the peacemakers'",
+          "Jesus never spoke about the Kingdom of God or challenged the Temple",
+          "Crucifixion was never used by Rome as a punishment for political threats",
+          "None of Jesus' disciples ever carried weapons or had Zealot-sounding names"
+        ],
+        correct: 0,
+        explanation: "While Aslan points to crucifixion, Temple disruption, and disciples like Simon the Zealot, critics (and Pope John Paul II's emphasis on peacemaking) note that Jesus stopped his disciples from fighting and that the Zealot Party did not form until ~30 years after his death."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      answered = false;
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(idx);
+        optionsEl.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('visible');
+      feedbackEl.innerHTML = '';
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === quizData.length - 1 ? 'Finish quiz →' : 'Next question →';
+    }
+
+    function selectOption(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentIndex];
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      if (selectedIndex === q.correct) {
+        score++;
+      }
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prefix = selectedIndex === q.correct ? '<strong>Correct:</strong> ' : '<strong>Not quite:</strong> ';
+      feedbackEl.innerHTML = prefix + q.explanation;
+      feedbackEl.classList.add('visible');
+
+      document.getElementById('quiz-next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('quiz-status').textContent =
+        `Completed · Final Score: ${score} / ${quizData.length}`;
+      document.getElementById('quiz-question').textContent =
+        `You scored ${score} out of ${quizData.length} (${Math.round((score / quizData.length) * 100)}%).`;
+      document.getElementById('quiz-options').innerHTML = '';
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.innerHTML = '<strong>Tip:</strong> Click <strong>Show all answers</strong> above to review the full answer key, or click <strong>Restart quiz</strong> to try again.';
+      feedbackEl.classList.add('visible');
+      document.getElementById('quiz-next-btn').disabled = true;
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function buildAnswerKey() {
+      const list = document.getElementById('answer-key-list');
+      list.innerHTML = '';
+      quizData.forEach((q) => {
+        const item = document.createElement('div');
+        item.className = 'answer-item';
+        item.innerHTML = `
+          <p class="answer-item-q">${q.question}</p>
+          <p class="answer-item-a">Answer: ${q.options[q.correct]}</p>
+          <p class="answer-item-exp">${q.explanation}</p>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function toggleAnswerKey() {
+      const key = document.getElementById('answer-key');
+      const btn = document.getElementById('toggle-key-btn');
+      const isVisible = key.classList.toggle('visible');
+      btn.textContent = isVisible ? 'Hide all answers' : 'Show all answers';
+    }
+
+    buildAnswerKey();
+    renderQuestion();
+  </script>
+</body>
+</html>
