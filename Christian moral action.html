@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Developments in Christian Thought: Christian Moral Action</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-requested colour palette */
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --secondary: #075985;
+      --tertiary: #0369a1;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #0369a1;
+
+      /* User-requested primary font */
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --accent-rule: 2px solid var(--primary);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .nav-btn:active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .sub-node-trigger:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .mindmap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-node {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary-hover);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-xl);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .utility-btn:active {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .tree-stem {
+      width: 2px;
+      height: var(--space-lg);
+      background-color: var(--outline);
+    }
+
+    .tree-crossbar {
+      width: 50%;
+      height: var(--space-lg);
+      border-top: 2px solid var(--outline);
+      border-left: 2px solid var(--outline);
+      border-right: 2px solid var(--outline);
+      border-top-left-radius: var(--rounded);
+      border-top-right-radius: var(--rounded);
+    }
+
+    .branches-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      width: 100%;
+      align-items: start;
+    }
+
+    .branches-wrapper * {
+      min-width: 0;
+    }
+
+    .branch-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .branch-group-header {
+      background-color: var(--surface-container-high);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .node-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    .node-header {
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .node-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .sub-nodes-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-node {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node.active {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .sub-node-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: none;
+      text-align: left;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      cursor: pointer;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node-trigger:hover {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .sub-node.active .sub-node-trigger {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--hairline);
+    }
+
+    .sub-node-title {
+      flex: 1 1 auto;
+    }
+
+    .toggle-symbol {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .toggle-symbol {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .sub-content {
+      display: none;
+      padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .sub-content {
+      display: block;
+    }
+
+    .sub-content ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-content li {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+
+    .sub-content li strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .sub-content li em {
+      font-style: italic;
+    }
+
+    @media (max-width: 860px) {
+      .tree-crossbar {
+        display: none;
+      }
+
+      .tree-stem {
+        height: var(--space-md);
+      }
+
+      .branches-wrapper {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: var(--space-md) var(--space-md);
+      }
+
+      .container {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .root-node {
+        width: 100%;
+        padding: var(--space-md);
+      }
+
+      .node-card {
+        padding: var(--space-md);
+      }
+
+      .sub-content {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+      </nav>
+      <h1>Developments in Christian Thought: Christian Moral Action</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="mindmap">
+      <div class="root-stage">
+        <div class="root-node">Christian moral action</div>
+        <div class="utility-controls">
+          <button type="button" class="utility-btn" onclick="expandAll()">Expand all</button>
+          <button type="button" class="utility-btn" onclick="collapseAll()">Collapse all</button>
+        </div>
+        <div class="tree-stem" aria-hidden="true"></div>
+        <div class="tree-crossbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="branches-wrapper">
+        <!-- LEFT COLUMN: Knowledge and understanding -->
+        <section class="branch-column" aria-label="Knowledge and understanding">
+          <div class="branch-group-header">Knowledge and understanding</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Dietrich Bonhoeffer: duty to the state and civil disobedience</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Historical context, the Confessing Church, and resistance</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>From pastor to resister (1906–1945):</strong> A German Lutheran pastor and theologian, <strong>Dietrich Bonhoeffer</strong> joined the Pastors’ Emergency League (1934) and helped form the <strong>Confessing Church</strong> to oppose the Nazi-controlled state Church and the <strong>Aryan paragraph</strong> excluding people of Jewish ancestry.</li>
+                    <li><strong>Barmen Declaration (1934) and Finkenwalde (1935):</strong> Principally drafted by <strong>Karl Barth</strong>, the Barmen Declaration proclaimed that <em>“Jesus Christ … is the one Word of God which we have to hear”</em>, rejecting the nation or leader as a rival revelation. Bonhoeffer directed the underground seminary at <strong>Finkenwalde</strong> until it was outlawed in 1937.</li>
+                    <li><strong>From ecumenical links to conspiracy:</strong> After working in London and briefly visiting the USA, Bonhoeffer returned to Germany, joined German military intelligence (the Abwehr) as cover, and participated in the resistance linked to a plot to assassinate Hitler. He wrote <em>Ethics</em> (1940–1943), was arrested in 1943, and was executed at Flossenbürg in April 1945.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Duty to God vs. duty to the state</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Biblical and Lutheran foundations for obedience:</strong> Following Luther’s view of fallen humanity, Bonhoeffer accepted that the state has a mandate to preserve order and restrain harm (<em>Romans 13:1–7</em>: governing authorities are <em>“the minister of God to thee for good”</em>; <em>Mark 12:17</em>: <em>“Give back to Caesar what is Caesar’s and to God what is God’s”</em>).</li>
+                    <li><strong>Limits of political authority:</strong> Human law is fallible, and states can become corrupted into claiming absolute justice. <em>Acts 5:29</em> places obedience to God above human command, meaning a Christian’s primary allegiance is to God and the neighbour.</li>
+                    <li><strong>Church as moral compass:</strong> When a regime systematically destroys persons and dictates the Church’s proclamation, neutrality becomes complicity; the Church must hold the state accountable.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Civil disobedience and concrete responsibility</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Three ecclesial responses:</strong> Bonhoeffer outlined an escalating duty for the Church: (1) question the state on the legitimacy of its actions, (2) aid victims of state injustice whether or not they belong to the Church, and (3) act directly against a state producing evil—<em>“not to simply bandage the wounds of victims beneath the wheels of injustice, we are to drive a spoke into the wheel itself.”</em></li>
+                    <li><strong>Concrete, situated ethics:</strong> Bonhoeffer rejected abstract ethical systems in favour of the “responsible life”: acting for others in a specific situation and being willing to accept guilt if necessary rather than seeking a permanently clean conscience.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Discipleship, costly grace, and the Christian community</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Cheap grace vs. costly grace</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Cheap grace:</strong> In <em>The Cost of Discipleship</em> (1937), Bonhoeffer attacks <strong>cheap grace</strong>—grace “sold” without demanding repentance or discipleship, offering forgiveness without transformed living (<em>“grace without discipleship, grace without the cross, grace without Jesus Christ”</em>).</li>
+                    <li><strong>Costly grace:</strong> True grace remains God’s undeserved gift, not a price paid to earn salvation, but it calls believers to radical discipleship: <em>“When Christ calls a man, he bids him come and die.”</em></li>
+                    <li><strong>Biblical grounding:</strong> <em>Mark 8:34–35</em> calls disciples to deny themselves and take up their cross, while the <strong>Parable of the Good Samaritan</strong> illustrates costly neighbour-love crossing cultural barriers in contrast to legalistic religion.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Knowing God’s will and the Neo-Orthodox view of the Bible</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Neo-Orthodox reading of Scripture:</strong> Following <strong>Karl Barth</strong>, Bonhoeffer held that the Bible is not a static textbook of ancient rules; rather, meditating on it humbly within a community creates a living <em>encounter</em> with Jesus Christ (<em>John 14:6</em>).</li>
+                    <li><strong>“Rusty swords”:</strong> Bonhoeffer described rigid, inherited moral principles from previous eras as <strong>“rusty swords”</strong>—obsolete tools ineffective for fighting evil today.</li>
+                    <li><strong>Discernment in the moment:</strong> God’s will becomes clear at the moment of action rather than in advance: <em>“We must allow ourselves to be interrupted by God”</em> through the concrete needs of people crossing our paths.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Community, spiritual discipline, and solidarity</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Finkenwalde and <em>Life Together</em> (1939):</strong> Bonhoeffer put costly discipleship into practice through shared prayer, silence, meditation, Bible study, confession, and disciplined speech—reflecting early Church community in <em>Acts 2:42–47</em> and <em>Acts 4:32–35</em>.</li>
+                    <li><strong>Solidarity and “the view from below”:</strong> In <em>Letters and Papers from Prison</em>, Bonhoeffer wrote of seeing history <em>“from below, from the perspective of the outcast”</em>; authentic Christian ethics stands alongside the oppressed, as Bonhoeffer did by speaking out for and financially supporting Jewish victims.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Religionless Christianity and “a world come of age”</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Secularism and “a world come of age”</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>The secular challenge:</strong> Writing after Nietzsche, Bonhoeffer observed that science, politics, and psychology increasingly explain life without reference to God: <em>“‘God’ is being pushed more and more out of life, losing more and more ground.”</em></li>
+                    <li><strong>No “God of the gaps”:</strong> Bonhoeffer argued humanity has reached a <strong>“world come of age”</strong> and should not be pushed back into dependence on traditional religion or a God used merely to plug gaps at the limits of human knowledge.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">What “religionless Christianity” means</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Non-religious interpretation (1944 prison letters to Eberhard Bethge):</strong> Bonhoeffer did not propose abolishing God, prayer, or the Church, but stripping away “rusty swords”, private inwardness, and traditional religious forms that have become meaningless.</li>
+                    <li><strong>God at the centre of life:</strong> Rather than confining faith to a private compartment or the margins of life, Christians encounter God at the centre of worldly responsibility and at the cross, where divine power is revealed in suffering love.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">The Church existing for others</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Diaconal direction:</strong> In his August 1944 outline for a book, Bonhoeffer summarised the Church’s vocation: <em>“The Church is the Church only when it exists for others.”</em></li>
+                    <li><strong>Action over mere belief:</strong> Echoing his call at the First European Ecumenical Conference, Christianity must be lived in concrete service rather than reduced to a list of doctrines: <em>“One act of obedience is worth a thousand sermons.”</em></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Analysis and evaluation -->
+        <section class="branch-column" aria-label="Analysis and evaluation">
+          <div class="branch-group-header">Analysis and evaluation</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Is duty to God more important than duty to the state?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that duty to God takes priority</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Preventing state absolutism:</strong> <em>Acts 5:29</em> and the <strong>Barmen Declaration</strong> deny any regime ultimate authority; when a state pursues mass injustice, inaction is complicity, and the Church must “jam the spokes of the wheel”.</li>
+                    <li><strong>Moral compass against authoritarianism (<em>Stanley Hauerwas</em>):</strong> Without God’s moral guidance, society faces a void of purpose that authoritarians can exploit with utopian promises while eroding freedoms.</li>
+                    <li><strong>Responsible, accountable action:</strong> Bonhoeffer’s framework presumes respect for lawful order and only permits resistance where compliance sustains grave harm to neighbours.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments for duty to the state and risks of resistance</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Biblical mandate for submission:</strong> <em>Romans 13</em> and <em>Mark 12:17</em> instruct Christians to obey rulers as God’s servants for order in a fallen world; Jesus criticised authorities yet submitted to judgement rather than leading violent revolt.</li>
+                    <li><strong>Danger of claiming God’s will for violence:</strong> Justifying assassination or illegal acts as “God’s will” can be abused—seen in Nazi belt buckles reading <em>“God on our side”</em>, Paul Hill citing Bonhoeffer after murdering an abortion doctor, and George Bush citing him to justify the War on Terror.</li>
+                    <li><strong>Beyond “civil” disobedience:</strong> Participation in a conspiracy to assassinate Hitler arguably went beyond civil disobedience and conflicted with Christian pacifism.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Can Christians always know God’s will?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that Christians can discern God’s will</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Formed conscience in community:</strong> Approaching Scripture prayerfully within a disciplined community (as at Finkenwalde) shapes conscience and reduces purely selfish decision-making.</li>
+                    <li><strong>Broader Christian tradition:</strong> Alongside Bonhoeffer’s Christ-centred encounter, Catholic theology affirms that believers can know God’s will through Church teaching and reason.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that God’s will cannot be reliably known</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Subjectivity of Neo-Orthodox “encounter”:</strong> Claiming to hear God’s voice in the moment of action resembles religious experience and is open to projection, bias, and conflicting claims.</li>
+                    <li><strong>Fallen human reason:</strong> On Lutheran premises, humanity is fallen and reason corrupted; discarding fixed biblical rules as “rusty swords” removes clear objective guardrails for moral action.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>How realistic was Bonhoeffer’s view of Christian life?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that Bonhoeffer’s view is realistic</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Biblical continuity:</strong> His vision of shared life, prayer, and mutual support aligns with the early Church in <em>Acts 2:42–47</em> and <em>Acts 4:32–35</em> and with Jesus’ call to costly discipleship in <em>Mark 8:34–35</em>.</li>
+                    <li><strong>Equality and worldly balance:</strong> Emphasising solidarity, simplicity, and service balances being engaged in the world without conforming to its injustices.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that Bonhoeffer’s view is unrealistic</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Impractical monastic demands:</strong> Finkenwalde’s intensive schedule of silence, study, and communal living does not fit Christians balancing families, employment, and everyday responsibilities.</li>
+                    <li><strong>Overemphasis on suffering and grace’s cost:</strong> Critics argue that expecting constant readiness to suffer is too demanding, that grace is genuinely free and costless, and that Bonhoeffer’s communal focus overlooks diverse, personal forms of Christian spirituality.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Does Bonhoeffer’s theology have relevance today?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that Bonhoeffer remains relevant today</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Critique of complacency and materialism:</strong> In consumerist societies, Bonhoeffer’s rejection of “cheap grace” and call to solidarity challenge Christians to live with integrity and spiritual discipline.</li>
+                    <li><strong>Engaging a secular world and resisting injustice:</strong> “Religionless Christianity” speaks directly to a secular “world come of age”, while his political ethics has transferred powerfully to other struggles against systemic oppression (such as South Africa, examined by <strong>John W. de Gruchy</strong>).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that Bonhoeffer’s relevance is limited today</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Extreme historical context:</strong> Bonhoeffer’s ethics was forged under Nazi totalitarianism; his categories cannot be casually applied to ordinary policy disagreements in modern, globalised democracies.</li>
+                    <li><strong>Lack of clear authority and modern pressures:</strong> Not all Christians read Scripture through a Neo-Orthodox lens, and without explicit Church guidance or fixed rules, modern believers face pressures that make Finkenwalde-style discipleship hard to sustain.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleNode(trigger) {
+      if (!trigger) return;
+      const subNode = trigger.closest('.sub-node');
+      if (!subNode) return;
+      const isActive = subNode.classList.toggle('active');
+      trigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      const symbol = trigger.querySelector('.toggle-symbol');
+      if (symbol) {
+        symbol.textContent = isActive ? '−' : '+';
+      }
+    }
+
+    function expandAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.add('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '−';
+      });
+    }
+
+    function collapseAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.remove('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '+';
+      });
+    }
+  </script>
+</body>
+</html>
