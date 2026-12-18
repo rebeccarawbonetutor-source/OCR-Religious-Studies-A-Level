@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retrieval Quiz: Death and the Afterlife</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --error: #b91c1c;
+      --positive: #15803d;
+      --focus: #0369a1;
+
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .quiz-option:focus-visible,
+    .quiz-btn-primary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .quiz-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .quiz-meta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-option.correct {
+      background-color: #dcfce7;
+      border-color: var(--positive);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background-color: #fee2e2;
+      border-color: var(--error);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    .quiz-feedback strong {
+      color: var(--on-surface);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .quiz-btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      border: 1px solid var(--primary-hover);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .quiz-btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .quiz-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Full Answer Key Section */
+    .answer-key {
+      display: none;
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .answer-key.visible {
+      display: block;
+    }
+
+    .answer-key h2 {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+    }
+
+    .answer-item {
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .answer-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .answer-item-q {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-a {
+      color: var(--positive);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .answer-item-exp {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: var(--space-md); }
+      .container { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+      .quiz-card, .answer-key { padding: var(--space-md); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+        <a href="Death-afterlife.html" class="nav-btn">← Mind map</a>
+      </nav>
+      <h1>Retrieval Quiz: Death and the Afterlife</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="utility-controls">
+      <button type="button" class="utility-btn" onclick="restartQuiz()">Restart quiz</button>
+      <button type="button" class="utility-btn" id="toggle-key-btn" onclick="toggleAnswerKey()">Show all answers</button>
+    </div>
+
+    <section class="quiz-card" aria-label="Interactive retrieval quiz">
+      <div class="quiz-header">
+        <h2>Interactive Questions</h2>
+        <div class="quiz-meta" id="quiz-status">Question 1 of 12 · Score: 0</div>
+      </div>
+
+      <p class="quiz-question" id="quiz-question"></p>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="utility-btn" onclick="restartQuiz()">Reset</button>
+        <button type="button" class="quiz-btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>Next question →</button>
+      </div>
+    </section>
+
+    <section class="answer-key" id="answer-key" aria-label="Full answer key">
+      <h2>Full Answer Key &amp; Explanations</h2>
+      <div id="answer-key-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. In the Parable of the Sheep and the Goats (Matthew 25:31-46), what is the basis on which the nations are separated at the Final Judgement?",
+        options: [
+          "Strict adherence to Old Testament ritual purity laws",
+          "Practical compassion shown to the hungry, thirsty, and strangers, which Jesus treats as service to himself",
+          "Intellectual assent to philosophical arguments for God's existence",
+          "Membership in the Reformed Church through double predestination"
+        ],
+        correct: 1,
+        explanation: "In Matthew 25:31-46, Jesus invites the righteous into eternal life because they cared for those in need ('whenever you did this for one of my least brothers and sisters of mine you did it for me'), while the unrighteous go to eternal punishment."
+      },
+      {
+        question: "2. How does Paul describe resurrection in 1 Corinthians 15 and Philippians 3:21?",
+        options: [
+          "As the immortality of a disembodied soul leaving the body behind forever",
+          "As a purely symbolic metaphor for moral improvement on Earth",
+          "As a transformed bodily resurrection, where the lowly body is raised imperishable and glorious like Christ's",
+          "As an immediate return to the exact same weak, mortal physical body"
+        ],
+        correct: 2,
+        explanation: "Paul calls Christ the 'firstfruits' (1 Corinthians 15:20) and teaches that the same body is raised in a transformed, imperishable, and glorious state empowered by God's Spirit (1 Corinthians 15:42-43; Philippians 3:21)."
+      },
+      {
+        question: "3. What does Thomas Aquinas identify as the 'final and perfect happiness' of heaven?",
+        options: [
+          "Physical pleasures in a literal earthly garden",
+          "The beatific vision: seeing the Divine Essence directly",
+          "An endless period of neutral sleep until the end of time",
+          "The annihilation of individual consciousness into the universe"
+        ],
+        correct: 1,
+        explanation: "In Summa Theologiae (I-II, Q.3, Art. 8), Aquinas teaches that perfect happiness consists in the beatific vision (vision of the Divine Essence), aligning with Catechism of the Catholic Church 1024 on perfect life with the Trinity."
+      },
+      {
+        question: "4. How does the Catechism of the Catholic Church (CCC 1033) define hell?",
+        options: [
+          "A temporary place of cleansing fire for all believers",
+          "A metaphor for social injustice in this present world",
+          "Definitive self-exclusion from communion with God and the blessed",
+          "An arbitrary punishment imposed regardless of human free choice"
+        ],
+        correct: 2,
+        explanation: "CCC 1033 defines hell as 'definitive self exclusion from communion with God', freely chosen by those who die in unrepented mortal sin. Aquinas adds that the 'pain of loss' is greater than the 'pain of sense'."
+      },
+      {
+        question: "5. According to Catholic teaching (CCC 1030), who enters purgatory?",
+        options: [
+          "All people without exception, including unrepentant mortal sinners",
+          "Only those who reject Christ and are awaiting final annihilation",
+          "Those who die in God's grace and friendship, yet are still imperfectly purified",
+          "Only Old Testament prophets before the resurrection of Jesus"
+        ],
+        correct: 2,
+        explanation: "Purgatory is a temporary state of inner cleansing for those who die in God's grace and friendship but are not yet pure enough for heaven, supported in Catholic tradition by 2 Maccabees 12, Matthew 12, and 1 Corinthians 3."
+      },
+      {
+        question: "6. Why do Protestants traditionally reject the doctrine of purgatory?",
+        options: [
+          "Because they believe Christ's atonement is fully sufficient and purgatory lacks clear biblical support under sola scriptura",
+          "Because they teach that no one is saved after death",
+          "Because they follow Augustine's view that purgatory is eternal",
+          "Because they believe prayers for the dead are commanded in 1 Timothy 2:5"
+        ],
+        correct: 0,
+        explanation: "Following sola fide and sola scriptura, Martin Luther and Protestants reject purgatory because Christ's sacrifice is fully sufficient (Hebrews 10:14; Luke 23:43: 'today you will be with me in paradise') and there is only one mediator, Christ (1 Timothy 2:5)."
+      },
+      {
+        question: "7. How do liberal theologians such as Paul Tillich and Rudolf Bultmann interpret heaven and hell?",
+        options: [
+          "As literal geographical locations above the sky and beneath the earth",
+          "As non-literal spiritual or existential states of relationship with God and moral decision here and now",
+          "As places reserved exclusively for baptised members of one denomination",
+          "As temporary holding areas before reincarnation"
+        ],
+        correct: 1,
+        explanation: "Tillich wrote that 'Heaven and hell are states, not places', distinguishing timeless eternity from endless duration, while Bultmann demythologised New Testament cosmology to stress existential decision in the present world."
+      },
+      {
+        question: "8. How does Eastern Orthodox theology (such as Vladimir Lossky and St Isaac the Syrian) view heaven and hell?",
+        options: [
+          "As two completely separate physical locations created by God",
+          "As the same constant divine presence and love experienced differently depending on the state of the soul",
+          "As purely legalistic rewards and punishments earned by good works",
+          "As non-existent symbols invented in the nineteenth century"
+        ],
+        correct: 1,
+        explanation: "Orthodox theology views salvation as theosis (divinisation). Lossky wrote that heaven and hell are 'not two different places, but the same divine fire experienced differently', and St Isaac the Syrian taught sinners are 'scourged by the scourge of love'."
+      },
+      {
+        question: "9. What is John Calvin's doctrine of double predestination?",
+        options: [
+          "God offers salvation to everyone, and humans freely decide whether to accept or reject it",
+          "Everyone will eventually be saved through post-mortem soul-making",
+          "God's eternal decree determines both who is elected to salvation and who is destined for damnation",
+          "Salvation is earned twice: once through faith and once through purgatory"
+        ],
+        correct: 2,
+        explanation: "Building on Augustine's view of corrupted human nature and irresistible grace, Calvin taught double predestination in his Institutes, holding that God eternally decrees both election and reprobation rather than basing election on foreseen human actions."
+      },
+      {
+        question: "10. How does John Hick's universalism differ from John Wesley's Arminian view of unlimited election?",
+        options: [
+          "Hick argues all people will eventually reach eternal life through continued soul-making after death, whereas Wesley holds that grace is offered to all but can be freely resisted",
+          "Hick teaches that only a few Christians are saved, whereas Wesley teaches that all people are saved",
+          "Hick affirms literal eternal torment in hell, whereas Wesley denies any afterlife",
+          "Hick rejects post-mortem development, whereas Wesley affirms purgatory"
+        ],
+        correct: 0,
+        explanation: "Unlimited election (Catholic, Orthodox, and Arminian thinkers like John Wesley) teaches Christ died for all but not all are saved because grace is resistible; Hick's universalism argues a loving God continues soul-making after death until all are saved."
+      },
+      {
+        question: "11. Why is Karl Barth's view of election often described as 'hopeful universalism'?",
+        options: [
+          "Because he taught that human good works guarantee salvation for everyone",
+          "Because he rejected Jesus Christ's role in election",
+          "Because he argued Jesus Christ is both the electing God and the elected human who bore human rejection, giving strong hope without removing God's freedom",
+          "Because he agreed with Calvin's double predestination against Origen"
+        ],
+        correct: 2,
+        explanation: "In Church Dogmatics, Barth reformulated election around Christ as both the electing God and the rejected/elected human, creating a strong hope that all will be saved without guaranteeing it so as not to limit divine freedom."
+      },
+      {
+        question: "12. What does 'conditional immortality' (annihilationism) propose regarding the eternity of heaven and hell?",
+        options: [
+          "Both heaven and hell are temporary states that end at the Final Judgement",
+          "Heaven is everlasting, while the wicked are ultimately destroyed rather than suffering endless conscious torment",
+          "Hell is everlasting for everyone, while heaven lasts only for a thousand years",
+          "Neither heaven nor hell involves personal consciousness after death"
+        ],
+        correct: 1,
+        explanation: "Held by some Protestants (such as Seventh-day Adventists and certain Evangelicals) citing Matthew 10:28, conditional immortality holds that eternal life in heaven is everlasting, whereas the wicked are finally destroyed so punishment is permanent in effect rather than endless conscious torture."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const q = quizData[currentIndex];
+      answered = false;
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(idx);
+        optionsEl.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('visible');
+      feedbackEl.innerHTML = '';
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentIndex === quizData.length - 1 ? 'Finish quiz →' : 'Next question →';
+    }
+
+    function selectOption(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentIndex];
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+          btn.classList.add('incorrect');
+        }
+      });
+
+      if (selectedIndex === q.correct) {
+        score++;
+      }
+
+      document.getElementById('quiz-status').textContent =
+        `Question ${currentIndex + 1} of ${quizData.length} · Score: ${score}`;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const prefix = selectedIndex === q.correct ? '<strong>Correct:</strong> ' : '<strong>Not quite:</strong> ';
+      feedbackEl.innerHTML = prefix + q.explanation;
+      feedbackEl.classList.add('visible');
+
+      document.getElementById('quiz-next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('quiz-status').textContent =
+        `Completed · Final Score: ${score} / ${quizData.length}`;
+      document.getElementById('quiz-question').textContent =
+        `You scored ${score} out of ${quizData.length} (${Math.round((score / quizData.length) * 100)}%).`;
+      document.getElementById('quiz-options').innerHTML = '';
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.innerHTML = '<strong>Tip:</strong> Click <strong>Show all answers</strong> above to review the full answer key, or click <strong>Restart quiz</strong> to try again.';
+      feedbackEl.classList.add('visible');
+      document.getElementById('quiz-next-btn').disabled = true;
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function buildAnswerKey() {
+      const list = document.getElementById('answer-key-list');
+      list.innerHTML = '';
+      quizData.forEach((q) => {
+        const item = document.createElement('div');
+        item.className = 'answer-item';
+        item.innerHTML = `
+          <p class="answer-item-q">${q.question}</p>
+          <p class="answer-item-a">Answer: ${q.options[q.correct]}</p>
+          <p class="answer-item-exp">${q.explanation}</p>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function toggleAnswerKey() {
+      const key = document.getElementById('answer-key');
+      const btn = document.getElementById('toggle-key-btn');
+      const isVisible = key.classList.toggle('visible');
+      btn.textContent = isVisible ? 'Hide all answers' : 'Show all answers';
+    }
+
+    buildAnswerKey();
+    renderQuestion();
+  </script>
+</body>
+</html>
