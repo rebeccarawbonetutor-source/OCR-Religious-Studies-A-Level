@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Developments in Christian Thought: Death and the Afterlife</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-requested colour palette */
+      --background: #f8fafc;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e0f2fe;
+
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --on-primary: #ffffff;
+      --primary-container: #e0f2fe;
+      --on-primary-container: #075985;
+
+      --secondary: #075985;
+      --tertiary: #0369a1;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #0369a1;
+
+      /* User-requested primary font */
+      --font-headline: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-body: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+      --font-label: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+      --headline-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.2rem);
+      --subhead-size: clamp(0.975rem, 0.94rem + 0.2vw, 1.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.98rem);
+      --label-size: 0.875rem;
+
+      /* Spacing scale */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --accent-rule: 2px solid var(--primary);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+    }
+
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      background-color: var(--surface-container);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .nav-btn:active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-btn:focus-visible,
+    .utility-btn:focus-visible,
+    .sub-node-trigger:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .mindmap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .root-node {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 2px solid var(--primary-hover);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-xl);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .utility-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .utility-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .utility-btn:active {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .tree-stem {
+      width: 2px;
+      height: var(--space-lg);
+      background-color: var(--outline);
+    }
+
+    .tree-crossbar {
+      width: 50%;
+      height: var(--space-lg);
+      border-top: 2px solid var(--outline);
+      border-left: 2px solid var(--outline);
+      border-right: 2px solid var(--outline);
+      border-top-left-radius: var(--rounded);
+      border-top-right-radius: var(--rounded);
+    }
+
+    .branches-wrapper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      width: 100%;
+      align-items: start;
+    }
+
+    .branches-wrapper * {
+      min-width: 0;
+    }
+
+    .branch-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .branch-group-header {
+      background-color: var(--surface-container-high);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .node-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+
+    .node-header {
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .node-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .sub-nodes-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-node {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node.active {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .sub-node-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: none;
+      text-align: left;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary-hover);
+      cursor: pointer;
+      line-height: 1.35;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .sub-node-trigger:hover {
+      background-color: var(--primary-container);
+      color: var(--primary-hover);
+    }
+
+    .sub-node.active .sub-node-trigger {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--hairline);
+    }
+
+    .sub-node-title {
+      flex: 1 1 auto;
+    }
+
+    .toggle-symbol {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .toggle-symbol {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .sub-content {
+      display: none;
+      padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+    }
+
+    .sub-node.active .sub-content {
+      display: block;
+    }
+
+    .sub-content ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .sub-content li {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      max-width: 68ch;
+    }
+
+    .sub-content li strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .sub-content li em {
+      font-style: italic;
+    }
+
+    @media (max-width: 860px) {
+      .tree-crossbar {
+        display: none;
+      }
+
+      .tree-stem {
+        height: var(--space-md);
+      }
+
+      .branches-wrapper {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: var(--space-md) var(--space-md);
+      }
+
+      .container {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .root-node {
+        width: 100%;
+        padding: var(--space-md);
+      }
+
+      .node-card {
+        padding: var(--space-md);
+      }
+
+      .sub-content {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-container" aria-label="Breadcrumb navigation">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="dct.html" class="nav-btn">← Paper 3</a>
+      </nav>
+      <h1>Developments in Christian Thought: Death and the Afterlife</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="mindmap">
+      <div class="root-stage">
+        <div class="root-node">Death and the afterlife</div>
+        <div class="utility-controls">
+          <button type="button" class="utility-btn" onclick="expandAll()">Expand all</button>
+          <button type="button" class="utility-btn" onclick="collapseAll()">Collapse all</button>
+        </div>
+        <div class="tree-stem" aria-hidden="true"></div>
+        <div class="tree-crossbar" aria-hidden="true"></div>
+      </div>
+
+      <div class="branches-wrapper">
+        <!-- LEFT COLUMN: Knowledge and understanding -->
+        <section class="branch-column" aria-label="Knowledge and understanding">
+          <div class="branch-group-header">Knowledge and understanding</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Biblical foundations on death and the afterlife</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">The Parable of the Sheep and the Goats (Matthew 25:31-46)</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Final separation of nations:</strong> Jesus teaches that <em>"All the nations will be gathered"</em> and separated like a shepherd separating sheep from goats, with the righteous invited to <em>"Take your inheritance, the kingdom prepared for you since the creation of the world"</em>.</li>
+                    <li><strong>Compassion as service to Christ:</strong> People who help the hungry, thirsty, and strangers are invited to heaven, for <em>"Truly I tell you, whenever you did this for one of my least brothers and sisters of mine you did it for me"</em>; the parable concludes, <em>"Then they will go away to eternal punishment, and the righteous to eternal life"</em>.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">The Rich Man and Lazarus (Luke 16:23) and the Gospels</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Reversal after death:</strong> Jesus describes two men whose situations are reversed after death: Lazarus, a poor and suffering man, is taken to Abraham's side, while the rich man finds himself in Hades, a place of torment separated by a fixed gulf (<strong>Luke 16:23</strong>: <em>"In Hades, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side"</em>).</li>
+                    <li><strong>Consciousness in Hades:</strong> The rich man is portrayed as conscious after death, able to feel pain, and able to see Lazarus and Abraham.</li>
+                    <li><strong>Kingdom on earth (N. T. Wright):</strong> Conservative New Testament scholar <strong>N. T. Wright</strong> (<em>Simply Jesus</em>, 2011) argues the Gospels are not primarily concerned with how individuals reach heaven, but with the inauguration of God's kingdom on earth through Jesus: <em>"Jesus did not come to tell people how to go to heaven, but to announce that God's kingdom was arriving on earth."</em></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Paul on transformed bodily resurrection and Revelation</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Christ as firstfruits:</strong> In <strong>1 Corinthians 15:20</strong>, <strong>Paul</strong> writes, <em>"Christ has indeed been raised from the dead, the firstfruits of those who have fallen asleep"</em>, showing that what happened to Jesus is a preview of what will happen to believers.</li>
+                    <li><strong>Transformed bodily resurrection:</strong> Resurrection is bodily, but the body is transformed (<strong>Philippians 3:21</strong>: Christ <em>"will transform our lowly bodies so that they will be like his glorious body"</em>); the same body is raised, no longer subject to weakness or decay, but empowered by God's Spirit as <em>"imperishable"</em> and <em>"glorious"</em> (<strong>1 Corinthians 15:42-43</strong>).</li>
+                    <li><strong>Apocalyptic judgement in Revelation:</strong> <strong>Revelation 20:15</strong> states, <em>"Anyone whose name was not found written in the book of life was thrown into the lake of fire"</em> (alongside <strong>Revelation 20:2-6, 7-15</strong> and <strong>21:1-8</strong>); hell is described symbolically as the lake of fire or the second death, showing it is real, irreversible, and involves exclusion from God's presence, though many Christians read the imagery symbolically because Revelation is an apocalyptic text.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Christian teaching on heaven, hell and purgatory</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Three core interpretations of heaven, hell and purgatory</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Actual places:</strong> Heaven, hell and purgatory are actual places where a person may go after death and experience physical and emotional happiness, punishment, or purification.</li>
+                    <li><strong>Spiritual states:</strong> Heaven, hell and purgatory are not places, but spiritual states that a person experiences as part of their spiritual journey after death.</li>
+                    <li><strong>Symbols on Earth:</strong> Heaven, hell and purgatory are symbols of a person's spiritual and moral life on Earth, and not places or states after death.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Catholic teaching on heaven and hell</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Heaven as the beatific vision:</strong> Heaven is not simply a place, but complete union with God free from sin and suffering, where the soul sees God face to face (<strong>Catechism of the Catholic Church 1024</strong>: <em>"This perfect life with the Most Holy Trinity... is called 'heaven'"</em>, the ultimate end and fulfilment of deepest human longings; also <strong>CCC 356-368, 1020-1050</strong>). It is communal, with saints interceding across heaven, earth, and purgatory (the communion of saints).</li>
+                    <li><strong>Aquinas on heaven and grace:</strong> <strong>Thomas Aquinas</strong> (<em>Summa Theologiae</em>, I-II, Q.3, Art. 8) taught that <em>"Final and perfect happiness can consist in nothing else than the vision of the Divine Essence"</em>, where God strengthens the intellect to know him directly and the glorified body shares in the soul's happiness. Entry is by God's grace, but Catholics reject faith alone: salvation involves faith working through love, moral living, good works, and the sacraments.</li>
+                    <li><strong>Hell as definitive self-exclusion:</strong> <strong>CCC 1033</strong> defines hell as <em>"definitive self exclusion from communion with God"</em>, freely chosen rather than where God sends people, while <strong>CCC 1035</strong> affirms hell's existence and eternity for those who die in unrepented mortal sin (not venial sins or ordinary moral failure). <strong>Aquinas</strong> taught that <em>"The pain of loss is greater than the pain of sense"</em>, as the soul's choice becomes fixed after death; genuine love requires the possibility of rejection.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Catholic teaching on judgement and purgatory</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Particular and final judgement:</strong> Catholics believe each person undergoes <strong>particular judgement</strong> immediately at death (entering heaven, hell, or purgatory), followed by a public <strong>final judgement</strong> at the end of time when Christ reveals God's justice and completes his plan for creation without changing individual outcomes.</li>
+                    <li><strong>Purgatory as temporary purification:</strong> Many souls are not pure enough for heaven immediately; purgatory is a temporary state of inner cleansing for those who die in God's grace and friendship (<strong>CCC 1030</strong>). It is clearly distinct from eternal, irreversible hell, and earthly efforts such as Confession can have a positive impact on the next life.</li>
+                    <li><strong>Nature and biblical basis of purgatory:</strong> The Church does not require purgatory to be seen as a literal place of fire or geography, allowing it as a spiritual state of purification (while non-traditional Catholics may view it symbolically as a final moment of repentance). Catholics cite <strong>2 Maccabees 12</strong> (praying for the dead, though absent from Protestant Old Testaments), <strong>Matthew 12</strong> (forgiveness in the age to come), and <strong>1 Corinthians 3</strong> (cleansing by fire).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Protestant teaching on salvation, purgatory and hell</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Sola fide (faith alone):</strong> Entry into heaven depends solely on faith in Jesus Christ, not good works. <strong>Martin Luther</strong> (<em>On the Freedom of a Christian</em>, 1520) argued humans are fundamentally sinful and cannot earn salvation (<em>"Faith alone justifies"</em>), grounded in <strong>Romans 1:17</strong> (<em>"The righteous will live by faith"</em>) and <strong>Ephesians 2:8-9</strong>.</li>
+                    <li><strong>Rejection of purgatory and sola scriptura:</strong> Protestants reject purgatory because Christ's atonement is fully sufficient (<strong>Hebrews 10:14</strong>; <strong>Luke 23:43</strong>: <em>"today you will be with me in paradise"</em>) and Luther saw purgatory as lacking biblical foundation. Following <strong>sola scriptura</strong>, Protestants reject saints, indulgences, and prayers for the dead (citing <strong>1 Timothy 2:5</strong>: one mediator, Christ Jesus).</li>
+                    <li><strong>Hell and judgement:</strong> Evangelical and conservative Protestants (such as Baptists and some Anglicans) view hell as an immediate, final destination of conscious suffering for those who reject Christ, reading passages like <strong>Mark 9:48</strong> literally. Many accept both particular and final judgement (without purgatory); Reformed Protestants emphasise final judgement rooted in election, while many early Protestants emphasised final judgement only, with the dead in a neutral or sleep-like state until then.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Liberal Christian and Eastern Orthodox perspectives</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Liberal non-literal views:</strong> Liberal theologians reject spatial, literal places. <strong>Paul Tillich</strong> (<em>Systematic Theology</em>, Vol. 3) wrote, <em>"Heaven and hell are states, not places, because man's relation to God determines his ultimate destiny"</em>; <strong>John Hick</strong> (<em>Death and Eternal Life</em>) describes heaven as the fulfilment of God's purpose rather than a literal location.</li>
+                    <li><strong>Existential and demythologised faith:</strong> <strong>Rudolf Bultmann</strong> (<em>New Testament and Mythology</em>, 1941) sought to demythologise New Testament cosmology, arguing <em>"The message of Jesus is existential, calling for decision here and now, not promises about a future world"</em>; heaven is reconciliation in this world and hell warns against injustice, selfishness, and rejecting love.</li>
+                    <li><strong>Orthodox theosis and divine love:</strong> Orthodox theology views salvation as <strong>theosis</strong> (divinisation), not a juridical reward or earned merit. God's presence is constant and unchanging: <strong>Vladimir Lossky</strong> wrote, <em>"Heaven and hell are not two different places, but the same divine fire experienced differently"</em>; <strong>St Isaac the Syrian</strong> taught sinners in Gehenna are <em>"scourged by the scourge of love"</em>, and <strong>Kallistos Ware</strong> wrote that we are confronted not with God's justice but with his love.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Christian teaching on election and salvation</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Limited election (Augustine and Calvin)</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Only a few Christians saved:</strong> Limited election is the view that only a few Christians will be saved, most closely associated with Reformed Protestantism (Presbyterian and some Reformed Baptist churches).</li>
+                    <li><strong>Augustine's anti-Pelagian view:</strong> During the Pelagian controversy, <strong>Augustine</strong> (354-430) argued that after the Fall human nature is so corrupted that salvation is only possible through irresistible grace, not merit (<em>"For grace alone distinguishes the redeemed from the lost"</em>, <em>On the Predestination of the Saints</em>).</li>
+                    <li><strong>Calvin's double predestination:</strong> <strong>John Calvin</strong> (<em>Institutes of the Christian Religion</em>) taught that God's eternal decree determines both salvation and damnation (<strong>double predestination</strong>), rejecting election based on foreseen human actions and speaking of a neutral present state after death where the elect exist in a positive condition and the rejected in pain. Most Catholics, Orthodox Christians, and non-Calvinist Protestants reject this as undermining free will and God's universal love.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Unlimited election (Catholic, Orthodox and Arminian)</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Offered to all, not all saved:</strong> Unlimited election holds that all people are called to salvation and Christ died for everyone, but individuals must freely respond, so not all are saved. It is the dominant view in Roman Catholicism, Eastern Orthodoxy, Methodism, Anglicanism, and many Evangelical churches.</li>
+                    <li><strong>Cooperation, synergy and resistible grace:</strong> Catholic theology emphasises cooperation with grace, Orthodoxy stresses <strong>synergy</strong> between divine grace and human freedom, and Arminian Protestants such as <strong>John Wesley</strong> argue that God's grace is universal but resistible (citing <strong>1 Timothy 2:4</strong>: <em>"God wants all people to be saved"</em>). Critics ask why a loving God allows eternal loss at all.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Universalist belief (Origen, Hick and Barth)</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>All people will be saved:</strong> Universalism, often linked to liberal theology and early Church thinker <strong>Origen</strong> (who taught <em>apokatastasis</em>, the eventual restoration of all things), teaches that all people will eventually be saved.</li>
+                    <li><strong>John Hick's soul-making universalism:</strong> <strong>John Hick</strong> (<em>Evil and the God of Love</em>; <em>Death and Eternal Life</em>) rejected limited and unlimited election because they allow eternal loss, arguing instead that a perfectly loving God continues the soul-making process beyond death until all achieve eternal life. Critics argue this makes human moral choices less significant and underplays Jesus' saving death on the cross.</li>
+                    <li><strong>Karl Barth's hopeful universalism:</strong> <strong>Karl Barth</strong> (<em>Church Dogmatics</em>) reformulated election so that Jesus Christ is both the electing God and the elected human (<em>"In Jesus Christ God has taken the rejection of man upon Himself"</em>), allowing a strong hope that all will be saved without guaranteeing it so as not to limit God's freedom.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- RIGHT COLUMN: Analysis and evaluation -->
+        <section class="branch-column" aria-label="Analysis and evaluation">
+          <div class="branch-group-header">Analysis and evaluation</div>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Does God's judgement take place immediately after death or at the end of time?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments for immediate judgement at death</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Biblical support:</strong> In <strong>Luke 16:23</strong>, the rich man and Lazarus immediately enter torment or Abraham's side after death, and in <strong>Luke 23:43</strong> Jesus promises the penitent thief, <em>"today you will be with me in paradise"</em>.</li>
+                    <li><strong>Catholic and Evangelical theology:</strong> Catholic teaching (<strong>CCC 1035</strong>) and many Evangelical Protestants affirm <strong>particular judgement</strong> immediately at death, settling whether the soul enters heaven, hell, or purgatory without an empty delay.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments for judgement at the end of time</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Final Judgement in scripture:</strong> Both <strong>Matthew 25:31-46</strong> (gathering all the nations) and <strong>Revelation 20:2-6, 7-15</strong> portray a public, collective Final Judgement at the end of history.</li>
+                    <li><strong>Reformed and early Protestant views:</strong> Many early Protestants rejected particular judgement in favour of final judgement only (with the dead in a neutral or sleep-like state until then), while Reformed Protestantism emphasises final judgement rooted in election, and Catholic theology keeps final judgement to reveal God's justice publicly across all creation.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Are hell and heaven eternal?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that both heaven and hell are everlasting</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Scripture and traditional orthodoxy:</strong> Dominant in Roman Catholicism, Eastern Orthodoxy, and conservative Protestantism, supported by <strong>Matthew 25:46</strong> (<em>"eternal punishment, and the righteous to eternal life"</em>) and <strong>Mark 9:48</strong>.</li>
+                    <li><strong>Augustine and Aquinas:</strong> <strong>Augustine</strong> argued eternal punishment is just because sin is committed against an infinite God and hell must match heaven for justice to be consistent, while <strong>Aquinas</strong> held that the souls of the damned are fixed in their rejection of God. Supporters say this protects divine justice and moral seriousness, though critics say it makes God appear cruel.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments against everlasting hell (annihilationism, universalism and timelessness)</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Conditional immortality:</strong> Some Protestants (such as Seventh-day Adventists and certain Evangelicals) hold that heaven is everlasting, while the wicked are ultimately destroyed (citing <strong>Matthew 10:28</strong>), making eternal punishment permanent in effect rather than endless conscious torture.</li>
+                    <li><strong>Universalism and timeless eternity:</strong> Universalists like <strong>Origen</strong> and <strong>John Hick</strong> view hell as temporary and corrective rather than everlasting; meanwhile <strong>Paul Tillich</strong> distinguishes <em>everlasting</em> (endless duration in time) from <em>eternal</em> (existing beyond time altogether), viewing heaven and hell as timeless states of unity with or estrangement from the Ground of Being.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Is heaven the transformation and perfection of the whole of creation?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that heaven transforms and perfects creation</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>New creation and bodily resurrection:</strong> <strong>Revelation 21:1-8</strong> envisions a renewed heaven and earth, while <strong>Paul</strong> (<strong>1 Corinthians 15:20, 42-43</strong>; <strong>Philippians 3:21</strong>) teaches that believers' bodies are raised imperishable and glorious, and <strong>Aquinas</strong> affirms the glorified body shares in the soul's happiness.</li>
+                    <li><strong>Inaugurated kingdom and restoration:</strong> <strong>N. T. Wright</strong> stresses that Jesus announced God's kingdom arriving on earth, and Reformed thinkers note that creation returns to the perfection intended by God in Genesis (though critics question how limited election fits a plan to restore all creation).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Alternative views of heaven as spiritual or symbolic</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Non-physical spiritual union:</strong> Catholic emphasis on the <strong>beatific vision</strong> (direct intellectual and spiritual union with God) and Orthodox <strong>theosis</strong> (receiving God's uncreated light) focus on transformation into God's likeness rather than a physical location.</li>
+                    <li><strong>Symbolic and this-worldly readings:</strong> Liberal theologians such as <strong>Paul Tillich</strong>, <strong>John Hick</strong>, and <strong>Rudolf Bultmann</strong> reject literal cosmic places in favour of existential reconciliation with God and ethical transformation in the present world.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Is purgatory a state through which everyone goes?</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that purgatory or post-mortem purification applies broadly</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Imperfection of most human lives:</strong> Catholic theology (<strong>CCC 1030</strong>) notes that most people are not bad enough for hell yet are not pure enough to meet a perfectly holy God face to face, making purification necessary before entering heaven.</li>
+                    <li><strong>Universalist parallels:</strong> In <strong>John Hick's</strong> soul-making universalism, ongoing post-mortem moral and spiritual development acts like a universal purifying stage through which everyone progresses toward eternal life.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Arguments that purgatory is not a universal state</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Limited even within Catholicism:</strong> Official Catholic teaching holds that those who die in unrepented mortal sin go directly to hell (<strong>CCC 1035</strong>), while saints may enter heaven directly, so purgatory is only for those who die in grace yet imperfectly purified.</li>
+                    <li><strong>Protestant rejection:</strong> Following <strong>sola fide</strong> and <strong>sola scriptura</strong>, Protestants reject purgatory altogether because Christ's single sacrifice is fully sufficient (<strong>Hebrews 10:14</strong>; <strong>Luke 23:43</strong>) and lacks clear biblical support, while non-traditional views treat it only as a symbol of earthly repentance.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="node-card">
+            <div class="node-header">
+              <h3>Key philosophical and theological issues in the afterlife</h3>
+            </div>
+            <div class="sub-nodes-container">
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">The nature of God: justice, love and free will</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Justice vs. omnibenevolence:</strong> A just and merciful God might logically reward and punish in real destinations, yet many Christians reject literal eternal punishment because a loving God would not torture creation forever.</li>
+                    <li><strong>Self-condemnation vs. divine responsibility:</strong> Traditional theologians argue people condemn themselves by freely rejecting God, but critics reply that a loving parent would limit punishment to be corrective and ask why an omniscient, omnipotent God does not prevent people from becoming so evil.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Issues of continuity and personal identity</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Bodily vs. soul continuity:</strong> Retaining personal identity after death may require bodily or spiritual continuity, supporting real afterlife states, whereas grounding identity solely in the soul allows symbolic or non-physical interpretations.</li>
+                    <li><strong>Problems with bodily resurrection:</strong> Physical views raise difficult questions about what age people will be, whether a child who dies grows into an adult, or whether accident victims remain disfigured, leading some to reject physical interpretations.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sub-node">
+                <button type="button" class="sub-node-trigger" aria-expanded="false" onclick="toggleNode(this)">
+                  <span class="sub-node-title">Issues relating to the Bible and believability</span>
+                  <span class="toggle-symbol" aria-hidden="true">+</span>
+                </button>
+                <div class="sub-content">
+                  <ul>
+                    <li><strong>Varied biblical imagery:</strong> The Bible is not uniform or always literal, mixing imagery of fire, judgement, resurrection, and eternal life; liberals read this metaphorically, while many Christians insist it clearly teaches continuing existence after death.</li>
+                    <li><strong>Proportionality, boredom and location:</strong> Critics question having only one reward and one punishment for varied lives, how much sin warrants hell, where physical heaven and hell are located, and whether endless time in heaven would become boring (to which <strong>Aquinas</strong> replied that in the beatific vision human desires and our relationship with time are transformed).</li>
+                    <li><strong>Credibility and miracles:</strong> Supporters argue that Christians already accept miracles such as creation and resurrection, and that widespread afterlife beliefs across religious traditions point toward an underlying truth.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleNode(trigger) {
+      if (!trigger) return;
+      const subNode = trigger.closest('.sub-node');
+      if (!subNode) return;
+      const isActive = subNode.classList.toggle('active');
+      trigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      const symbol = trigger.querySelector('.toggle-symbol');
+      if (symbol) {
+        symbol.textContent = isActive ? '−' : '+';
+      }
+    }
+
+    function expandAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.add('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '−';
+      });
+    }
+
+    function collapseAll() {
+      const nodes = document.querySelectorAll('.sub-node');
+      nodes.forEach(function (node) {
+        node.classList.remove('active');
+        const trigger = node.querySelector('.sub-node-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        const symbol = node.querySelector('.toggle-symbol');
+        if (symbol) symbol.textContent = '+';
+      });
+    }
+  </script>
+</body>
+</html>
