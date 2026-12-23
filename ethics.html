@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paper 2: Religion and Ethics — Specification</title>
+    <title>Paper 2: Religion and ethics (H573/02) — specification</title>
     <style>
         :root {
             --bg-color: #f8fafc; --card-bg: #ffffff; --card-border: #94a3b8;
@@ -39,11 +39,7 @@
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); color: inherit; text-decoration: none;
             display: flex; flex-direction: column; gap: 0.5rem;
         }
-        a.topic-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 12px -3px rgba(3, 105, 161, 0.15);
-            background-color: var(--hover-bg);
-        }
+        a.topic-card:hover h3 { color: var(--accent-primary); }
         .topic-card h3 {
             font-size: 1.05rem; color: var(--accent-header); font-weight: 700;
             display: flex; justify-content: space-between; align-items: center;
@@ -62,61 +58,57 @@
         <div class="nav-container">
             <a href="index.html" class="nav-btn">🏠 Home</a>
         </div>
-        <h1>Religion and Ethics</h1>
+        <h1>Religion and ethics</h1>
+        <p class="subtitle">Paper 2 &bull; H573/02 &mdash; 6 sections, 9 specification topics</p>
     </header>
 
     <div class="container">
         <div class="spec-grid">
 
-            <div class="topic-card">
-                <h3>Natural Law <span class="arrow">→</span></h3>
-                <p>Aquinas: four tiers of law, primary and secondary precepts, real and apparent goods, double effect. Challenges from proportionalism.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Situation Ethics <span class="arrow">→</span></h3>
-                <p>Fletcher: agape as the only norm, the six propositions and four working principles. Challenges from Weber and Vardy.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Kantian Ethics <span class="arrow">→</span></h3>
-                <p>The categorical and hypothetical imperatives, duty, the three postulates, and universalisability. Challenges from Bentley and Gardiner.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Utilitarianism <span class="arrow">→</span></h3>
-                <p>Bentham's hedonistic calculus, Mill's rule utilitarianism and higher pleasures, Singer's preference and act utilitarianism.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Euthanasia <span class="arrow">→</span></h3>
-                <p>Sanctity of life, quality of life, personhood; voluntary, non-voluntary and involuntary euthanasia; applied to the four normative theories.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Business Ethics <span class="arrow">→</span></h3>
-                <p>Corporate social responsibility, whistle-blowing, good and bad practice; applied to the four normative theories and to human nature theories.</p>
-            </div>
-
-            <div class="topic-card">
-                <h3>Sexual Ethics <span class="arrow">→</span></h3>
-                <p>Attitudes to pre- and extra-marital sex and homosexuality; religious and secular views; applied to the four normative theories.</p>
-            </div>
-
-            <a href="meta-ethics.html" class="topic-card">
-                <h3>Meta-Ethics <span class="arrow">→</span></h3>
-                <p>Cognitive and non-cognitive theories; naturalism and emotivism (Ayer, Stevenson), prescriptivism (Hare); Hume's is-ought gap.</p>
+            <a class="topic-card" href="natural-law.html">
+                <h3>Natural Law <span class="arrow">&rarr;</span></h3>
+                <p>Aquinas: <em>telos</em> (from Aristotle), the four tiers of law (Eternal, Divine, Natural, Human), the key, five primary and secondary precepts, and the doctrine of double effect.</p>
             </a>
 
-            <div class="topic-card">
-                <h3>Conscience <span class="arrow">→</span></h3>
-                <p>Aquinas: ratio, synderesis and conscientia; Freud: the super-ego and guilt. Secular vs religious understandings compared.</p>
-            </div>
+            <a class="topic-card" href="situation-ethics.html">
+                <h3>Situation Ethics <span class="arrow">&rarr;</span></h3>
+                <p>Fletcher: <em>agape</em>, the six propositions, the four working principles (pragmatism, relativism, positivism, personalism), and conscience as a verb rather than a noun.</p>
+            </a>
 
-            <div class="topic-card">
-                <h3>Free Will and Determinism <span class="arrow">→</span></h3>
-                <p>Hard and soft determinism, libertarianism; theological determinism and predestination; scientific and psychological determinism.</p>
-            </div>
+            <a class="topic-card" href="kantian-ethics.html">
+                <h3>Kantian Ethics <span class="arrow">&rarr;</span></h3>
+                <p>Duty, the hypothetical imperative, the categorical imperative and its three formulations (law of nature, end in itself, kingdom of ends), and the three postulates (Freedom, Immortality, God).</p>
+            </a>
+
+            <a class="topic-card" href="utilitarianism.html">
+                <h3>Utilitarianism <span class="arrow">&rarr;</span></h3>
+                <p>Utility (greatest balance of good over evil or pleasure over pain), the hedonic calculus, act utilitarianism, and rule utilitarianism (with reference to Bentham, Mill, and Singer).</p>
+            </a>
+
+            <a class="topic-card" href="euthanasia.html">
+                <h3>Euthanasia <span class="arrow">&rarr;</span></h3>
+                <p>Sanctity of life (religious origins), quality of life (secular origins), voluntary and non-voluntary euthanasia, autonomy, medical intervention vs non-intervention, and application of natural law and situation ethics.</p>
+            </a>
+
+            <a class="topic-card" href="business-ethics.html">
+                <h3>Business Ethics <span class="arrow">&rarr;</span></h3>
+                <p>Corporate social responsibility (stakeholders), whistle-blowing, good ethics is good business, globalisation, capitalism and consumerism, and application of Kantian ethics and utilitarianism.</p>
+            </a>
+
+            <a class="topic-card" href="meta-ethics.html">
+                <h3>Ethical Language: Meta-ethics <span class="arrow">&rarr;</span></h3>
+                <p>Naturalism (values defined in terms of natural properties; absolutism), intuitionism (moral truths as indefinable but self-evident), and emotivism (expressions of approval or disapproval; relativism).</p>
+            </a>
+
+            <a class="topic-card" href="conscience.html">
+                <h3>Conscience <span class="arrow">&rarr;</span></h3>
+                <p>Aquinas (<em>ratio</em>, <em>synderesis</em>, <em>conscientia</em>, vincible and invincible ignorance) compared with Freud (psychosexual development, id, ego, super-ego) on guilt, God, reason, and whether conscience exists.</p>
+            </a>
+
+            <a class="topic-card" href="sexual-ethics.html">
+                <h3>Sexual Ethics <span class="arrow">&rarr;</span></h3>
+                <p>Premarital and extramarital sex and homosexuality; developments in religious beliefs, morality, legality, tolerability, and secularism; applied to natural law, situation ethics, Kantian ethics, and utilitarianism.</p>
+            </a>
 
         </div>
     </div>
